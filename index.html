@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vietnam Honor Flight | Special Forces Association</title>
+
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--g0:#070909;--g1:#111515;--g2:#191e1e;--ink:#e3e6e1;--mut:#a0a9a5;--green:#74b087;--gold:#cdae72;--line:#2c3433;
+  --st:max(10px,env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom));--sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right))}
+@media (color-gamut:p3){:root{--green:color(display-p3 .5 .7 .55);--gold:color(display-p3 .82 .69 .46)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050606;color:var(--ink);font:16px/1.6 Spectral,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Optima,serif;font-weight:400;line-height:1.12;margin:0}
+p,figure{margin:0}a{color:inherit}img{max-width:100%}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#gl2{pointer-events:none;position:fixed;inset:0;width:100vw;height:100dvh;display:none;touch-action:none}
+/* faint metallic tiger stripe: the pattern only shows as the light slides over it */
+.metal{position:relative;isolation:isolate;background:linear-gradient(160deg,#151a1a,#0c0f0f)}
+.metal::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(images/tiger-stripe.jpg) 30% 40%/520px auto;opacity:.045;mix-blend-mode:luminosity;filter:contrast(1.2) brightness(1.4)}
+.metal::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,transparent 30%,#fff3d91a 44%,#ffffff0d 50%,transparent 62%);background-size:320% 100%;animation:sheen 11s ease-in-out infinite}
+@keyframes sheen{0%,20%{background-position:100% 0}70%,100%{background-position:0 0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;background:var(--green);color:#08110b;font:600 16px Spectral,serif;text-decoration:none;border:0;border-radius:2px;cursor:pointer;box-shadow:0 0 0 1px #ffffff26 inset,0 12px 28px -14px #74b087}
+.ghost{background:#0b0e0ecc;color:var(--ink);box-shadow:0 0 0 1px #ffffff2e inset}
+</style></head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="gl2" aria-hidden="true"></canvas>
+
+<style>
+.top{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:var(--st) var(--sr) 0 var(--sl);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{padding:8px 14px;border:1px solid #ffffff1a;border-radius:3px}
+.brand small{display:block;font-size:12px;color:var(--mut);letter-spacing:.04em}
+.brand b{display:block;font:400 19px/1.15 Marcellus,serif}
+.acts{display:flex;gap:8px}
+#missionBtn{display:flex;align-items:center;gap:10px}
+#missionBtn i{font-style:normal;font:600 13px Spectral;color:var(--gold)}
+#map{position:fixed;z-index:20;left:var(--sl);top:calc(var(--st) + 70px);width:116px;height:116px;border-radius:50%;border:1px solid #cdae7255;background:#05070ac8;box-shadow:0 0 18px #cdae7233, inset 0 0 14px #00000090;cursor:pointer}
+.bar{position:fixed;z-index:20;left:0;right:0;bottom:var(--sb);display:flex;justify-content:center;gap:10px;padding:0 var(--sr) 0 var(--sl);pointer-events:none}
+.bar>*{pointer-events:auto}
+#act{min-height:56px;font-size:17px;padding:12px 26px;background:var(--gold);color:#15110a;box-shadow:0 0 0 1px #fff4 inset,0 16px 34px -12px #cdae72;animation:pulse 2.4s ease-in-out infinite}
+#act[hidden]{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 1px #fff4 inset,0 0 0 8px #cdae7222,0 16px 34px -12px #cdae72}}
+#hint{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 66px);transition:opacity 1s;white-space:nowrap;font-size:13px;color:var(--mut);background:#070909b3;padding:6px 10px;border-radius:2px}
+#autoNext{position:fixed;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 108px);min-height:56px;font-size:18px;padding:12px 30px;background:var(--gold);color:#15110a;box-shadow:0 0 0 1px #fff4 inset,0 16px 34px -10px #cdae72;animation:pulse 2.4s ease-in-out infinite}
+@media (pointer:coarse){#hint{display:none}}
+#stick{position:fixed;z-index:21;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid #ffffff40;background:radial-gradient(circle,#ffffff10,#ffffff05);pointer-events:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#e3e6e1cc;box-shadow:0 4px 14px #000a}
+.toast{position:fixed;z-index:22;left:50%;top:calc(var(--st) + 74px);transform:translateX(-50%);padding:8px 16px;font-size:15px;border:1px solid #cdae7266;border-radius:2px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+@media(max-width:560px){.brand b{font-size:16px}.brand small{display:none}#map{width:92px;height:92px;top:calc(var(--st) + 60px)}#missionBtn span{display:none}.acts .btn{padding:10px 14px}}
+</style>
+<header class="top">
+  <div class="brand metal"><small>Special Forces Association</small><b>Vietnam Honor Flight</b></div>
+  <div class="acts"><button class="btn ghost metal" id="helpBtn" type="button" aria-haspopup="dialog" aria-label="Controls and tutorial">?</button><button class="btn ghost metal" id="missionBtn" type="button" aria-haspopup="dialog"><span>Mission</span><i id="prog">0/11</i></button><a class="btn donate" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379"><span>Donate</span></a></div>
+</header>
+<canvas id="map" width="232" height="232" role="button" aria-label="Map of the memorial. Tap an exhibit to walk there."></canvas>
+<div class="bar"><button class="btn ghost metal fbtn" id="fPrev" type="button" aria-label="Previous film" hidden>‹</button><button class="btn" id="act" type="button" hidden></button><button class="btn ghost metal fbtn" id="fNext" type="button" aria-label="Next film" hidden>›</button><button class="btn ghost metal" id="next" type="button">Next exhibit ›</button></div>
+<button class="btn" id="autoNext" type="button" hidden aria-label="Autopilot: walk me to the next stop">Next →</button>
+<audio id="vo" src="audio/vietnam_honor_flight_voiceover_holo.mp3" preload="auto" aria-hidden="true"></audio>
+<div id="stickBase" aria-hidden="true"><i></i><span>Move</span></div>
+<div id="lookHint" aria-hidden="true"><b></b><span>Slide here to look</span></div>
+<div id="ghostMouse" aria-hidden="true"><svg viewBox="0 0 40 56" width="40" height="56"><rect x="2" y="2" width="36" height="52" rx="18" fill="#e3e6e1" stroke="#070909" stroke-width="2"/><path d="M20 2v18M2 20h36" stroke="#070909" stroke-width="2"/><rect x="2" y="2" width="18" height="18" rx="9" fill="#cdae72" opacity=".9"/></svg><span>drag</span></div>
+<div class="toast metal" id="toast" role="status"></div>
+
+<style>
+.sheet{position:fixed;z-index:40;top:0;bottom:0;right:0;width:min(620px,100vw);overflow:auto;overscroll-behavior:contain;transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 60px #000c;border-left:1px solid #ffffff1a}
+.sheet.open{transform:none}
+.sheet.left{left:0;right:auto;transform:translateX(-102%);border-left:0;border-right:1px solid #ffffff1a}
+.sheet.left.open{transform:none}
+.sheet header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--st) + 4px) 18px 12px 22px;background:#0a0d0df2;border-bottom:1px solid var(--line)}
+.sheet header h2{font-size:24px}
+.x{width:48px;height:48px;flex:none;border:1px solid #ffffff33;background:none;font:400 26px/1 Marcellus,serif;cursor:pointer;border-radius:2px}
+.body{padding:20px 22px calc(var(--sb) + 30px)}
+.body figure{margin:16px 0}.body figure img{display:block;width:100%;height:auto;background:#e6dfcf;padding:8px;border:2px solid #8a6a3a}
+.body figcaption{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.5}
+.body figcaption strong,.body figcaption span{display:block}.body figcaption strong{color:var(--ink);font:400 18px Marcellus,serif}
+.body a{color:var(--green)}.body .btn{color:#08110b}
+.appeal .label{color:var(--green)}.appeal h1{font-size:40px;margin:8px 0}.appeal i{color:var(--gold);font-size:20px}
+.appeal .tag{font:400 22px/1.3 Marcellus,serif;margin:14px 0}.appeal p{margin:10px 0}.appeal .air b{font:400 26px Marcellus,serif}
+.biohead .back{font-size:14px}.biohead .label{color:var(--green);margin-top:10px}.bio h1{font-size:34px;margin:6px 0}.bio .role{color:var(--mut)}
+.photoset{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photoset figure{margin:12px 0 0}
+.biolinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 6px}
+.quick{background:#cfd8c5;color:#1d2a22;padding:18px 20px;margin:16px 0}.quick h2{font-size:26px}.quick h3{font:600 16px Spectral;color:#7a3818;margin:14px 0 2px}
+.bio .reader>section>h2{font-size:28px;margin:26px 0 6px}.bio h3{font:600 17px Spectral;color:var(--gold);margin:18px 0 4px}.bio p{margin:6px 0 10px}
+.records{border-top:1px solid var(--line);margin-top:24px;padding-top:6px}.records>a{display:block;padding:8px 0}
+.history-materials{display:grid;gap:12px}
+.profilefoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+.team-bios h2{font-size:26px;margin-top:6px}.team-bios .team-role{color:var(--gold);font-weight:600}.team-bios article{padding:14px 0;border-bottom:1px solid var(--line)}.team-bios>a{display:block;margin-top:16px}
+.stops{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.stops li{padding:4px 10px;border:1px solid var(--line);font-size:15px;color:var(--mut)}.stops li.f{color:var(--ink);border-color:var(--gold)}
+.quote{margin:22px 0 0;font:400 24px/1.3 Marcellus,serif}.quote cite{display:block;font:italic 400 15px Spectral;color:var(--gold);margin-top:10px}.call{margin-top:14px}
+.intro{color:var(--mut)}.body h3{font-size:24px;margin:26px 0 8px}
+.gal,.gal3{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gal figure,.gal3 figure{margin:0}.gal3{grid-template-columns:repeat(3,1fr)}
+.gal3 img{aspect-ratio:1;object-fit:contain}
+/* ---------- the donation exhibit: gold leaf, kept classy ---------- */
+:root{--foil:linear-gradient(100deg,#9c7330 0%,#e9cf8a 22%,#fff3cf 34%,#d6b26a 48%,#a77d36 62%,#f1d995 80%,#9c7330 100%)}
+@keyframes foil{to{background-position:-220% 0}}
+@keyframes shine{0%,78%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes halo{50%{opacity:.75;transform:scale(1.06)}}
+.acts .donate{position:relative;overflow:hidden;color:#1b1407;background:var(--foil);background-size:220% 100%;animation:foil 9s linear infinite;border:1px solid #8a6a3a;box-shadow:0 0 0 1px #fff3 inset,0 10px 30px -10px #d8b878cc}
+.acts .donate::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#fffbe8cc,transparent);animation:shine 8s ease-in-out infinite}
+.acts .donate span{position:relative;z-index:1}
+.gala{position:relative;display:grid;justify-items:center;text-align:center;gap:14px;padding:6px 0 18px;isolation:isolate}
+.gala::before{content:"";position:absolute;z-index:-1;left:50%;top:150px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,#e9c97a40,#d8b87814 45%,transparent 70%);animation:halo 6s ease-in-out infinite}
+.gala .motto{display:flex;align-items:center;gap:12px;margin:4px 0 0;font:400 13px Marcellus,serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.gala .motto::before,.gala .motto::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.gala .motto::after{transform:scaleX(-1)}
+.gala .lede{margin:0;max-width:21em;font:italic 400 23px/1.35 Spectral,serif;color:#f3efe4}
+.qrcase{display:grid;justify-items:center;gap:12px;margin-top:8px;text-decoration:none;color:var(--ink)}
+.body .qrframe{position:relative;display:block;padding:14px;background:#fff;border-radius:3px;overflow:hidden;
+  box-shadow:0 0 0 3px #0b0d0d,0 0 0 6px #e3c47e,0 0 0 8px #0b0d0d,0 0 0 10px #9c7330,0 22px 50px -12px #000,0 0 70px 6px #e3c47e40}
+.body .qrframe img{display:block;width:min(62vw,250px);height:auto;image-rendering:pixelated;padding:0;border:0;background:#fff}
+.body .qrframe::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:34%;background:linear-gradient(90deg,transparent,#fff7da99,transparent);mix-blend-mode:screen;animation:shine 7s ease-in-out infinite}
+.body .qrcase{color:var(--ink)}
+.qrcap{font:400 19px Marcellus,serif;letter-spacing:.04em;color:#f3efe4}
+.body .btn.ghost{color:var(--ink)}
+.qrcase:hover .qrcap,.qrcase:focus-visible .qrcap{color:var(--gold)}
+.gala .goal{margin:6px 0 0;font:400 min(40px,8.4vw)/1.1 Marcellus,serif;background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 8s linear infinite;filter:drop-shadow(0 2px 10px #d8b87844)}
+.body .btn.gold{position:relative;overflow:hidden;min-width:min(320px,80vw);min-height:62px;font:600 21px Spectral,serif;letter-spacing:.05em;color:#1b1407;background:var(--foil);background-size:220% 100%;animation:foil 7s linear infinite;border:1px solid #8a6a3a;box-shadow:0 0 0 1px #fff4 inset,0 14px 36px -10px #d8b878aa}
+.body .btn.gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(90deg,transparent,#fffbe8d9,transparent);animation:shine 6s ease-in-out infinite}
+.gala .dates{margin:4px 0 0;max-width:27em;color:var(--mut);font-size:15px}
+.gala .flyer{font-size:15px}
+.body .mcta{color:var(--ink)}
+.mcta{display:grid;gap:2px;margin-top:22px;padding:16px 18px;text-decoration:none;color:var(--ink);border:1px solid #8a6a3a;background:radial-gradient(120% 140% at 0 0,#e3c47e26,transparent 60%),#0d0f0f;box-shadow:inset 0 0 0 1px #e3c47e22}
+.mcta small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.mcta b{font:400 22px Marcellus,serif}.mcta span{color:var(--mut);font-size:15px}
+.mcta em{justify-self:start;margin-top:8px;font-style:normal;font-weight:600;padding:8px 16px;color:#1b1407;background:var(--foil);background-size:220% 100%;animation:foil 9s linear infinite}
+.no-dl .dl{display:none}
+.dl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.body .dl a{display:inline-grid;place-items:center;min-width:44px;min-height:34px;padding:2px 8px;font:600 12px Spectral,serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid #cdae7266;background:#0b0e0e}
+.body .dl a:hover,.body .dl a:focus-visible{border-color:var(--gold);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.acts .donate,.acts .donate::after,.gala *,.gala::before,.mcta em,.body .btn.gold::after,.body .qrframe::after{animation:none!important}}
+.body ul{list-style:none;padding:0;margin:14px 0}.body li{border-top:1px solid var(--line);padding:10px 0}.body li span{display:block;font-size:14px;color:var(--mut)}
+.giving{display:grid;gap:16px;justify-items:start}.giving .qr{display:flex;align-items:center;gap:14px}.giving .qr img{width:150px;image-rendering:pixelated;background:#fff;padding:6px;border:0}
+.sheet .nextrow{display:flex;justify-content:flex-end;margin-top:26px}
+@media(max-width:520px){.gal3{grid-template-columns:1fr 1fr}.photoset{grid-template-columns:1fr}}
+#menu ol{list-style:none;margin:0;padding:0}
+#menu h3{font:400 14px Spectral;color:var(--mut);margin:18px 0 6px;letter-spacing:.04em}
+#menu li button{width:100%;display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+#menu li button:hover{background:#ffffff0a}
+#menu li b{display:block;font:400 19px Marcellus,serif}#menu li small{display:block;color:var(--mut);font-size:14px}
+#menu .ck{width:26px;height:26px;flex:none;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#08110b;font-size:15px}
+#menu .th{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#253f35}
+#menu .done .ck{background:var(--green);border-color:var(--green)}
+.meter{height:6px;background:#ffffff14;margin:6px 0 4px}.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
+</style>
+<style>
+#stick{display:none}
+#stickBase,#lookHint{display:none}
+@media (pointer:coarse){#stickBase,#lookHint{display:block}}
+#stickBase{position:fixed;z-index:19;left:calc(var(--sl) + 10px);bottom:calc(var(--sb) + 104px);width:124px;height:124px;border-radius:50%;border:2px solid #ffffff40;background:radial-gradient(circle,#ffffff14,#0709098c 70%);pointer-events:none;transition:border-color .3s,box-shadow .3s}
+#stickBase i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#e3e6e1d9;box-shadow:0 4px 14px #000a}
+#stickBase span{position:absolute;left:0;right:0;bottom:100%;margin-bottom:4px;text-align:center;font-size:14px;color:#e3e6e1cc;text-shadow:0 1px 3px #000}
+#stickBase.on{border-color:var(--gold)}
+#lookHint{position:fixed;z-index:19;right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 116px);width:150px;text-align:center;pointer-events:none;opacity:.75;transition:opacity .6s}
+#lookHint b{display:block;margin:0 auto 6px;width:54px;height:54px;border-radius:50%;border:2px dashed #ffffff66;position:relative}
+#lookHint b::before,#lookHint b::after{content:"‹";position:absolute;top:10px;left:-22px;font:400 28px Marcellus;color:#ffffffb3}#lookHint b::after{content:"›";left:auto;right:-22px}
+#lookHint span{font-size:14px;color:#e3e6e1cc;text-shadow:0 1px 3px #000}
+html.tut-done #lookHint{opacity:.28}
+#ghostMouse{position:fixed;z-index:19;left:50%;top:58%;display:none;text-align:center;pointer-events:none;font-size:14px;color:#e3e6e1}
+html.tut-look:not(.touch) #ghostMouse{display:block;animation:sway 1.8s ease-in-out infinite}
+html.tut-look #lookHint{opacity:1}html.tut-look #lookHint b{border-color:var(--gold);animation:sway 1.6s ease-in-out infinite}
+html.tut-walk #stickBase{border-color:var(--gold);box-shadow:0 0 0 8px #cdae7230}html.tut-walk #stickBase i{animation:push 1.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(-50%) translateX(-26px)}50%{transform:translateX(-50%) translateX(26px)}}
+#lookHint b{transform:none}
+html.tut-look #lookHint b{animation:sway2 1.6s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}
+@keyframes push{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes beat{50%{transform:scale(1.14)}}
+.fbtn[hidden]{display:none}
+.tut-art kbd{min-width:26px;height:28px;margin:1px;font-size:13px}
+.fbtn{min-width:52px;font:400 28px/1 Marcellus,serif;padding:8px 14px}
+.tut{position:fixed;z-index:45;left:50%;top:calc(var(--st) + 66px);transform:translateX(-50%);width:min(580px,calc(100vw - 20px));padding:16px 18px 14px;border:1px solid #cdae7280;border-radius:4px;box-shadow:0 24px 60px #000d;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px 16px;align-items:center}
+.tut[hidden]{display:none}
+.tut-art{width:88px;height:88px;display:grid;place-items:center}
+.tut-art svg{overflow:visible}.tut-art .sw{animation:sway2 1.6s ease-in-out infinite}.tut-art .pu{animation:push 1.4s ease-in-out infinite}.tut-art .be{animation:beat 1.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.tut small{display:block;color:var(--gold);font-size:15px;letter-spacing:.04em}
+.tut h2{font-size:27px;margin:2px 0 4px}
+.tut p{font-size:19px;line-height:1.45;margin:0;color:#eef0ec}
+.tut .ok{color:var(--green);font-weight:600}
+.tut-btns{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tut-btns .btn{min-height:52px;font-size:17px}
+.tut-dots{display:flex;gap:8px}.tut-dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold)}.tut-dots i.on{background:var(--gold)}
+kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;margin:2px;border:1px solid #ffffff55;border-bottom-width:3px;border-radius:5px;font:600 15px Spectral,serif;background:#141818;color:var(--ink)}
+kbd.hot{border-color:var(--gold);color:var(--gold);animation:beat 1.2s ease-in-out infinite}
+@media(max-width:520px){.tut{grid-template-columns:64px minmax(0,1fr);padding:14px}.tut-art{width:64px;height:64px}.tut-art svg{transform:scale(.75)}.tut h2{font-size:23px}.tut p{font-size:17px}}
+.man{list-style:none;padding:0;margin:8px 0 18px}.man li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.man b{display:block;font:400 19px Marcellus,serif}
+.man li>span:last-child{font-size:17px;line-height:1.45;color:#e3e6e1}
+.body h3[id]{scroll-margin-top:84px}
+@media(max-width:520px){.tv .tv-screen{aspect-ratio:4/3}.tv .tv-play{top:30%;width:64px;height:64px;font-size:24px}}
+.go .btn{min-height:50px;font-size:16px}
+.man .ic{width:56px;text-align:center}
+/* theater */
+.tv-screen{position:relative;aspect-ratio:16/9;background:#030404;border:10px solid #0d0f0f;outline:1px solid #ffffff26;box-shadow:0 30px 60px -20px #000,inset 0 0 60px #000;overflow:hidden;touch-action:pan-y;user-select:none}
+.tv-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.35);padding:0;border:0;background:none}
+.tv-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;background:linear-gradient(transparent 25%,#000e)}
+.tv-card small{color:var(--gold);font-size:13px;letter-spacing:.05em}.tv-card b{font:400 21px/1.2 Marcellus,serif;margin:4px 0}.tv-card span{font-size:14px;color:#cfd4d0;line-height:1.4}
+.tv-play{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:2px solid #ffffffb3;background:#000a;color:#fff;font-size:28px;cursor:pointer;padding-left:6px}
+.tv-play[hidden]{display:none}
+.tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.tv-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.tv-arrow{width:72px;height:58px;flex:none;border:1px solid #ffffff40;background:#0b0e0e;color:var(--ink);font:400 38px/1 Marcellus,serif;cursor:pointer;border-radius:3px}
+.tv-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.tv-dots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.tv-dots button{width:16px;height:16px;border-radius:50%;border:1px solid var(--gold);background:none;padding:0;cursor:pointer}.tv-dots button[aria-current]{background:var(--gold)}
+.tv-out{margin:10px 0 0;text-align:center;font-size:15px}
+.reel li{padding:10px 8px}.reel li.on{background:#cdae7214;box-shadow:inset 3px 0 0 var(--gold)}
+/* library */
+.shelf{display:grid;gap:16px;margin-top:14px}
+.book{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start;text-decoration:none;color:inherit;padding:12px;border:1px solid var(--line);background:#0c0f0f;transition:border-color .2s,transform .2s}
+.book:hover,.book:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.cover{display:block;aspect-ratio:.72;box-shadow:5px 7px 16px #000d,inset 4px 0 0 #ffffff1f;transform:perspective(500px) rotateY(-8deg);transform-origin:left;transition:transform .3s}
+.book:hover .cover{transform:perspective(500px) rotateY(-22deg)}
+.body .cover img{width:100%;height:100%;object-fit:cover;display:block;padding:0;border:0;background:none}
+.cv{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:12px 10px;background:linear-gradient(90deg,#0005,transparent 14%),var(--c);border:3px double #c9a86a99;color:var(--t,#f0dcaa)}
+.cv b{font:400 13px/1.25 Marcellus,serif}.cv i{font:italic 10px/1.3 Spectral,serif;opacity:.8}
+.meta b{display:block;font:400 19px/1.2 Marcellus,serif}.meta small{display:block;color:var(--gold);margin:4px 0;font-size:13px}.meta span{display:block;font-size:14px;color:var(--mut);line-height:1.45}
+.meta em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;color:var(--green);border:1px solid #74b08766;padding:2px 8px}
+/* insignia display cases with museum lamps */
+.gal3{gap:14px}
+.body .gal3 figure{position:relative;margin:0;padding:26px 10px 0;background:radial-gradient(70% 55% at 50% 0%,#ffe9bf2e,transparent 70%),linear-gradient(#121616,#090b0b);border:1px solid #ffffff24;box-shadow:inset 0 0 30px #000}
+.body .gal3 figure::before{content:"";position:absolute;left:50%;top:0;width:46px;height:9px;margin-left:-23px;background:linear-gradient(#3a3a3a,#141414);border-radius:0 0 8px 8px;box-shadow:0 8px 22px 6px #ffe3ad40}
+.body .gal3 figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 34%,#ffffff14 41%,transparent 49%,transparent 70%,#ffffff0a 74%,transparent 78%)}
+.body .gal3 img{aspect-ratio:1;object-fit:contain;background:none;padding:4px;border:0;filter:drop-shadow(0 12px 12px #000)}
+.body .gal3 figcaption{background:#0a0c0c;margin:12px -10px 0;padding:10px 12px;border-top:3px solid #8a6a3a}
+</style>
+<aside class="sheet metal" id="panel" role="dialog" aria-modal="false" aria-labelledby="ptitle"><header><h2 id="ptitle"></h2><button class="x" id="pclose" type="button" aria-label="Close">×</button></header><div class="body" id="pbody"></div></aside>
+<aside class="sheet left metal" id="menu" role="dialog" aria-modal="false" aria-labelledby="mtitle"><header><h2 id="mtitle">Mission</h2><button class="x" id="mclose" type="button" aria-label="Close">×</button></header>
+  <div class="body"><p>Visit every exhibit in the memorial. Tap one to walk there.</p><div class="meter"><i id="meter"></i></div><div id="mlist"></div><a class="mcta" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379"><small>The mission</small><b>Help fund this trip</b><span id="mctaGoal"></span><em>Donate ›</em></a></div></aside>
+
+<div class="tut metal" id="tut" role="dialog" aria-modal="false" aria-labelledby="tutH" aria-live="polite" hidden>
+  <div class="tut-art" id="tutArt"></div>
+  <div><small id="tutStep"></small><h2 id="tutH"></h2><p id="tutP"></p></div>
+  <div class="tut-btns"><button class="btn ghost" id="tutSkip" type="button">Skip tutorial</button><span class="tut-dots" id="tutDots"><i></i><i></i><i></i></span><button class="btn" id="tutNext" type="button">Next</button></div>
+</div>
+<aside class="sheet left metal" id="help" role="dialog" aria-modal="false" aria-labelledby="htitle"><header><h2 id="htitle">Controls</h2><button class="x" id="hclose" type="button" aria-label="Close">×</button></header>
+  <div class="body">
+    <h3>Phone or tablet</h3>
+    <ul class="man">
+      <li><span class="ic"><svg viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="26" fill="none" stroke="#e3e6e1" stroke-opacity=".5" stroke-width="2"/><circle cx="28" cy="20" r="11" fill="#e3e6e1"/></svg></span><span><b>Walk</b>Put your left thumb on the circle at the lower left and slide it. Let go to stop.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 56 56" width="56" height="56"><circle cx="28" cy="28" r="13" fill="none" stroke="#cdae72" stroke-width="2" stroke-dasharray="4 3"/><path d="M8 28h-6m6-5-6 5 6 5M48 28h6m-6-5 6 5-6 5" stroke="#e3e6e1" stroke-width="2" fill="none"/></svg></span><span><b>Look around</b>Slide your right thumb anywhere on the right side of the screen.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 56 56" width="56" height="56"><path d="M28 6 46 28 28 50 10 28Z" fill="none" stroke="#cdae72" stroke-width="3"/></svg></span><span><b>Go to an exhibit</b>Tap the exhibit or its gold diamond, or tap “Next exhibit ›”. You walk there on your own.</span></li>
+      <li><span class="ic"><span class="btn" style="min-height:34px;padding:4px 10px;font-size:13px;background:var(--gold);color:#15110a">Read</span></span><span><b>Read it</b>Tap the gold button when it appears.</span></li>
+    </ul>
+    <h3>Computer</h3>
+    <ul class="man">
+      <li><span class="ic"><kbd>W</kbd></span><span><b>Walk</b><kbd>W</kbd> or <kbd>↑</kbd> forward, <kbd>S</kbd> or <kbd>↓</kbd> back, <kbd>A</kbd> <kbd>D</kbd> step sideways, <kbd>←</kbd> <kbd>→</kbd> turn. Hold <kbd>Shift</kbd> to walk faster.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 40 56" width="30" height="42"><rect x="2" y="2" width="36" height="52" rx="18" fill="none" stroke="#e3e6e1" stroke-width="2"/><path d="M20 2v18M2 20h36" stroke="#e3e6e1" stroke-width="2"/></svg></span><span><b>Look around</b>Click and drag with the mouse.</span></li>
+      <li><span class="ic"><kbd>E</kbd></span><span><b>Read</b>Press <kbd>E</kbd> or <kbd>Enter</kbd> at an exhibit, or click it. <kbd>Esc</kbd> closes a panel.</span></li>
+    </ul>
+    <button class="btn" id="replayTut" type="button">Replay the tutorial</button>
+  </div></aside>
+<style>
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 70% at 50% 40%,#0b1016c8,#04060adf);transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .card{max-width:640px;width:100%;padding:clamp(24px,5vw,48px);border:1px solid #cdae7245;text-align:center;border-radius:3px;box-shadow:0 40px 90px #000,0 0 44px #cdae7222,inset 0 0 30px #00000090}
+#intro small{color:var(--green);font-size:15px}
+#intro h1{font-size:clamp(40px,8vw,68px);margin:10px 0 4px;text-shadow:0 -1px 0 #000,0 1px 0 #ffffff26}
+#intro i{display:block;color:var(--gold);font-size:22px;margin-bottom:18px}
+#intro p{color:#c9cfcb;margin:8px auto;max-width:480px}
+#intro .how{font-size:15px;color:var(--mut)}
+#intro .load{height:3px;background:#ffffff14;margin:22px auto 8px;max-width:320px}#intro .load i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s;margin:0}
+#intro #lt{font-size:13px;color:var(--mut);margin:0}
+#start{margin-top:16px;min-width:240px;font-size:18px}
+#start:disabled{opacity:.5;cursor:wait}
+</style>
+<div id="intro"><div class="card metal">
+  <small>Special Forces Association</small><h1>Vietnam Honor Flight</h1><i>De Oppresso Liber</i>
+  <p>Walk the memorial. Meet the men going back, trace their road to Lộc Ninh, open the archive.</p>
+  <p class="how" id="how">Drag to look around. Use the stick at the lower left to walk, or tap an exhibit to walk to it.</p>
+  <div class="load"><i id="lb"></i></div><p id="lt">Preparing the memorial…</p>
+  <button class="btn" id="start" type="button" disabled>Enter the memorial</button>
+</div></div>
+
+<div hidden><h2>Meet the people going back</h2></div>
+<template id="tpl-memorial"><section class="appeal"><div class="label">Planned travel · March 4–14, 2027</div><h1>Vietnam Honor Flight</h1><i>De Oppresso Liber</i><p class="tag">We stand on their shoulders.<br>Let’s send them back together.</p><p>Vietnam-era Green Berets are returning to Vietnam to work with Vietnamese partners and help families find the graves of loved ones lost in the war. For the veterans, the return is also a chance to heal and to seek answers about fellow Americans who fell in the war.</p><p class="air"><b>$118,000 overall goal</b></p><a class="btn" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379">Help fund this trip</a></section><figure class="cover-photo"><img src="images/hero-map-collage.svg" width="1100" height="470" alt="Archival black-and-white group photograph blended into a historical map of southern Vietnam."></figure></template><template id="tpl-team"><div class="team-bios">
+  <article>
+    <h2>Nate Rehl</h2>
+    <p class="team-role">Special Forces Association Vice President</p>
+    <p>Nate helps lead the Vietnam Honor Flight committee and coordinates the mission with the Special Forces Association.</p>
+  </article>
+  <article>
+    <h2>Jennifer Stelling</h2>
+    <p class="team-role">Committee Outreach, Vietnam Honor Flight</p>
+    <p>Jennifer’s search for answers about a family member’s wartime service led her to Vietnam veterans and their stories. Her experience as part of the family of a Global War on Terror combat veteran shapes her outreach today. She works with veterans’ organizations, veteran-owned businesses, sponsors, and the media to share the stories of the Green Berets returning to Vietnam and carry their legacy forward for future generations of Green Berets.</p>
+  </article>
+  <a href="https://teamhouse.specialforcesassociation.org/content.aspx?club_id=404269&amp;page_id=4">Contact Special Forces Association Headquarters</a>
+</div></template><template id="tpl-journey"><ol class="stops" aria-label="San Francisco → Ho Chi Minh City → An Lộc → Núi Bà Đen → Tống Lê Chân → Lộc Ninh → Hà Nội → Ho Chi Minh City → San Francisco"><li class="">San Francisco</li><li class="">Ho Chi Minh City</li><li class="f">An Lộc</li><li class="f">Núi Bà Đen</li><li class="f">Tống Lê Chân</li><li class="f">Lộc Ninh</li><li class="">Hà Nội</li><li class="">Ho Chi Minh City</li><li class="">San Francisco</li></ol><p class="go"><a class="btn ghost" href="itinerary.html" download="Vietnam_Honor_Flight_Itinerary.html">Download the itinerary</a></p><figure class="journey-map"><img src="images/journey-map.svg" alt="Historical map showing the approximate locations of Lộc Ninh, An Lộc, Tống Lê Chân and Núi Bà Đen." loading="lazy"><figcaption>Historical map detail. Locations are approximate.</figcaption></figure><figure><img src="images/loc-ninh-camp-1967.jpg" srcset="images/loc-ninh-camp-1967.jpg 1x, images/loc-ninh-camp-1967@2x.jpg 2x" alt="Archival aerial view of the Special Forces camp at Loc Ninh"><figcaption>Lộc Ninh camp, 1967. Sam and Dovan served here with A-331. U.S. Air Force photograph.</figcaption></figure><blockquote class="quote">“I am sure that the Green Beret will be a mark of distinction in the trying times ahead.”<cite>President John F. Kennedy to Brig. Gen. William P. Yarborough, October 1961</cite></blockquote><p class="call">To the men who served in Vietnam, you still have something only you can give. To the brothers who followed, this is your part of the mission. Get them there. What these two generations begin together could bring a family its first answer in fifty years and open the door for the next flight.</p></template><template id="tpl-archive"><p class="intro">Explore photographs, maps, unit insignia, film, and printed histories from the Vietnam War.</p><h3>Photos and maps</h3><div class="gal"><figure>
+      <img src="images/loc-ninh-airstrip.jpg" srcset="images/loc-ninh-airstrip.jpg 1x, images/loc-ninh-airstrip@2x.jpg 2x" width="980" height="520" alt="Aerial view of the Lộc Ninh airstrip, nearby compound and artillery positions." loading="lazy" decoding="async">
+      <figcaption><strong>Lộc Ninh camp and airstrip</strong><span>October–November 1967 · U.S. Army photograph</span> <a href="https://commons.wikimedia.org/wiki/File:CIDG_compound_%26_Loc_Ninh_airstrip.jpg">Photo source</a></figcaption>
+    </figure><figure>
+      <img src="images/nui-ba-den-camp.jpg" srcset="images/nui-ba-den-camp.jpg 1x, images/nui-ba-den-camp@2x.jpg 2x" width="504" height="259" alt="Aerial view of Camp Núi Bà Đen with antennas above an old Buddhist temple." loading="lazy" decoding="async">
+      <figcaption><strong>The camp atop Núi Bà Đen</strong><span>Published August 1967 · Capt. B. R. Bland, U.S. Army</span> <a href="https://commons.wikimedia.org/wiki/File:Top_of_Black_virgin_mountain_during_Vietnam_War.jpg">Photo source</a></figcaption>
+    </figure><figure>
+      <img src="images/sam-monkey-nui-ba-den.jpg" srcset="images/sam-monkey-nui-ba-den.jpg 1x, images/sam-monkey-nui-ba-den@2x.jpg 2x" width="885" height="640" alt="Sam Seetin stands in uniform with a monkey on his shoulder." loading="lazy" decoding="async">
+      <figcaption><strong>Sam Seetin on Núi Bà Đen</strong><span>Vietnam War · Photo from Sam’s profile</span> <a href="#sam">Read Sam’s story</a></figcaption>
+    </figure><figure>
+      <img src="images/an-loc-defender-1972.jpg" srcset="images/an-loc-defender-1972.jpg 1x, images/an-loc-defender-1972@2x.jpg 2x" width="400" height="304" alt="South Vietnamese soldier at the perimeter of An Lộc." loading="lazy" decoding="async">
+      <figcaption><strong>A South Vietnamese defender at An Lộc</strong><span>1972 · Reproduced in James H. Willbanks’s Army study</span> <a href="https://commons.wikimedia.org/wiki/File:ARVN_defender_at_an_loc_part_of_easter_offensive_1972.png">Photo source</a></figcaption>
+    </figure></div><ul>
+    <li>
+      <a href="https://www.212warriors.com/album_49.html">Lộc Ninh airstrip and battle area</a>
+      <span>Veterans’ photo album · November 1967 · Look for the Lộc Ninh airstrip and battle-site photographs in Set 1.</span>
+    </li>
+    <li>
+      <a href="https://history.army.mil/Portals/143/Images/Publications/ArmyHistoryMag/pdf/20102019/AH107%28W%29.pdf?ver=tMIzeyJFQdesuz-M3P6nNw%3D%3D">Battle of Lộc Ninh map</a>
+      <span>U.S. Army Center of Military History · Map 5, printed page 35 · Shows the Special Forces camp and district headquarters on October 29, 1967.</span>
+    </li>
+    <li>
+      <a href="https://supersabresociety.com/wp-content/uploads/2017/11/Issue-35-Fall-2017-4.pdf">Aerial view of the Tống Lê Chân camp</a>
+      <span>Super Sabre Society · Printed page 17 · A color photograph of the camp and surrounding terrain in pilot Darrel B. Couch’s account.</span>
+    </li>
+  </ul><h3 id="insignia-h">Insignia</h3><div class="gal3"><figure>
+      <img src="images/5th-sfg-flash.svg" width="570" height="686" alt="Black shield with a white border and diagonal yellow and red stripes." loading="lazy" decoding="async">
+      <figcaption><strong>5th Special Forces Group beret flash</strong><span>The Army reinstated this Vietnam-era design in 2016.</span> <a href="https://www.army.mil/article/165160/beret_flash_changeover_ceremony_ties_together_past_present_5th_sfg_a_soldiers">U.S. Army history</a><p class="dl" aria-label="Download this insignia"><a href="images/insignia/5th-sfg-flash.ai" download="5th-sfg-flash.ai" title="Adobe Illustrator">AI</a><a href="images/insignia/5th-sfg-flash.svg" download="5th-sfg-flash.svg" title="Vector, any size">SVG</a><a href="images/insignia/5th-sfg-flash.eps" download="5th-sfg-flash.eps" title="Vector for print shops">EPS</a><a href="images/insignia/5th-sfg-flash.png" download="5th-sfg-flash.png" title="Transparent, 3000 px">PNG</a><a href="images/insignia/5th-sfg-flash.jpg" download="5th-sfg-flash.jpg" title="White background, 3000 px">JPG</a></p></figcaption>
+    </figure><figure>
+      <img src="images/recondo-patch.svg" width="1000" height="1120" alt="MACV Recondo School insignia: an olive arrowhead with RECONDO across the top and a black V." loading="lazy" decoding="async">
+      <figcaption><strong>MACV Recondo School insignia</strong><span>Jim Grimshaw served on the original school cadre at Nha Trang.</span> <a href="#jim">Jim’s profile</a><p class="dl" aria-label="Download this insignia"><a href="images/insignia/recondo-patch.ai" download="recondo-patch.ai" title="Adobe Illustrator">AI</a><a href="images/insignia/recondo-patch.svg" download="recondo-patch.svg" title="Vector, any size">SVG</a><a href="images/insignia/recondo-patch.eps" download="recondo-patch.eps" title="Vector for print shops">EPS</a><a href="images/insignia/recondo-patch.png" download="recondo-patch.png" title="Transparent, 3000 px">PNG</a><a href="images/insignia/recondo-patch.jpg" download="recondo-patch.jpg" title="White background, 3000 px">JPG</a></p></figcaption>
+    </figure><figure>
+      <img src="images/173rd-airborne-ssi.svg" width="330" height="494" alt="A winged sword on a blue shield below an Airborne tab." loading="lazy" decoding="async">
+      <figcaption><strong>173rd Airborne Brigade shoulder insignia</strong><span>The shield design dates to 1963. This Army illustration shows the later standardized tab. Jim served with the brigade’s 2/503rd Infantry.</span> <a href="https://commons.wikimedia.org/wiki/File:173AirborneBCTSSI.jpg">Insignia history and image credit</a><p class="dl" aria-label="Download this insignia"><a href="images/insignia/173rd-airborne-ssi.ai" download="173rd-airborne-ssi.ai" title="Adobe Illustrator">AI</a><a href="images/insignia/173rd-airborne-ssi.svg" download="173rd-airborne-ssi.svg" title="Vector, any size">SVG</a><a href="images/insignia/173rd-airborne-ssi.eps" download="173rd-airborne-ssi.eps" title="Vector for print shops">EPS</a><a href="images/insignia/173rd-airborne-ssi.png" download="173rd-airborne-ssi.png" title="Transparent, 3000 px">PNG</a><a href="images/insignia/173rd-airborne-ssi.jpg" download="173rd-airborne-ssi.jpg" title="White background, 3000 px">JPG</a></p></figcaption>
+    </figure></div><h3>Film and interviews</h3><p class="go"><a class="btn ghost" href="#theater">Watch them in the museum theater ›</a></p><h3>Print and official records</h3><p class="go"><a class="btn ghost" href="#library">Open the digital library ›</a></p></template><template id="tpl-donate"><div class="gala"><p class="motto">De Oppresso Liber</p><p class="lede">We stand on their shoulders. Let’s send them back together.</p><a class="qrcase" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379"><span class="qrframe"><img alt="SFA Vietnam Honor Flight donation QR code" src="images/donate-qr.png"></span><span class="qrcap">Scan or tap to donate</span></a><p class="goal">$118,000 overall goal</p><a class="btn gold" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379">Donate</a><p class="dates">March 4 departure from the U.S. · March 5–14 in Vietnam · Dates subject to final flight arrangements.</p><a class="flyer" href="Vietnam_Honor_Flight_Flyer.pdf">Print the flyer</a><a class="flyer" href="images/donate-qr.png" download="Vietnam_Honor_Flight_Donate_QR.png">Download the QR code</a></div></template><template id="tpl-theater"><div class="tv"><div class="tv-screen" id="tvScreen" tabindex="0" role="group" aria-roledescription="video screen" aria-label="Film screen. Swipe, or use the arrow buttons, to change film."><img id="tvThumb" alt=""><div class="tv-card" id="tvCard"><small id="tvCount"></small><b id="tvTitle"></b><span id="tvMeta"></span></div><button class="tv-play" id="tvPlay" type="button" aria-label="Play this film here">▶</button></div><div class="tv-ctrl"><button class="tv-arrow" id="tvPrev" type="button" aria-label="Previous film">‹</button><div class="tv-dots" id="tvDots"></div><button class="tv-arrow" id="tvNext" type="button" aria-label="Next film">›</button></div><p class="tv-out"><a id="tvOut" href="#">Open on YouTube ↗</a></p></div><h3>Film and interviews</h3><div class="reel"><ul>
+    <li>
+      <a href="https://www.youtube.com/watch?v=wXwxvrVvQew">Tây Ninh West Base Camp and the Núi Bà Đen area</a>
+      <span>Period home movies · 1967 · Views of the area around Black Virgin Mountain.</span>
+    </li>
+    <li>
+      <a href="https://www.criticalpast.com/video/65675021012_Nui-Ba-Den-Mountain-assault_United-States-soldiers_reads-newspaper_sweep-down-mountainside">On the summit of Núi Bà Đen</a>
+      <span>CriticalPast · January 1970 · Two minutes of silent film showing soldiers and the bunkered summit.</span>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=1CDTYJllfqM">Highway 13 near An Lộc</a>
+      <span>AP Archive · May 1972 · Period news footage of South Vietnamese forces on Highway 13 and an interview with a U.S. military adviser.</span>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=fSYX7zBWitc">Năm 1972 lịch sử (Historic 1972)</a>
+      <span>Vietnamese military documentary · Released in 1975 · Includes wartime footage filmed at Lộc Ninh and along Highway 13. Vietnamese narration.</span>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=_7y_l8gswuw">The Hidden War in Vietnam</a>
+      <span>U.S. National Archives · Period U.S. Army film showing how Special Forces teams lived and worked in South Vietnam.</span>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/watch?v=LEbiSzLmtRw">Jim Grimshaw on the MACV Recondo School</a>
+      <span>Veteran interview · Jim’s firsthand account of the school.</span>
+    </li>
+  <li>
+      <a href="https://www.youtube.com/watch?v=L_WZwNN4YAs">Watch Dovan Du Do on YouTube</a>
+      <span>Video from Dovan Du Do’s profile.</span>
+    </li>
+  </ul></div></template><template id="tpl-library"><p class="intro">The books, studies and records from the archive, ready to open or download.</p><div class="shelf"><a class="book" href="https://history.army.mil/portals/143/Images/Publications/catalog/90-23-1.pdf"><span class="cover"><span class="cv" style="--c:#5a1d1b"><b>U.S. Army Special Forces, 1961–1971</b><i>U.S. Army Center of Military History</i></span></span><span class="meta"><b>U.S. Army Special Forces, 1961–1971</b><small>U.S. Army Center of Military History</small><span>Illustrated history by Col. Francis J. Kelly with photographs, maps, and accounts of Special Forces camps and operations.</span><em>PDF ↗</em></span></a><a class="book" href="https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/vietnam/90-23/90-23ac.htm"><span class="cover"><span class="cv" style="--c:#17304d"><b>List of Special Forces camps, 1961–1971</b><i>Appendix C of the Army history</i></span></span><span class="meta"><b>List of Special Forces camps, 1961–1971</b><small>Appendix C of the Army history</small><span>Search the official camp names, unit designations, provinces, and changes over time.</span><em>Web page ↗</em></span></a><a class="book" href="https://vva.vietnam.ttu.edu/images.php?img=%2Fimages%2F069%2F0690111001c.pdf"><span class="cover"><span class="cv" style="--c:#1e3b2c"><b>Tống Lê Chân after-action report</b><i>Texas Tech University’s Vietnam Archive</i></span></span><span class="meta"><b>Tống Lê Chân after-action report</b><small>Texas Tech University’s Vietnam Archive</small><span>The U.S. Army report on the August 7, 1967 attack at the camp.</span><em>PDF ↗</em></span></a><a class="book" href="https://vva.vietnam.ttu.edu/repositories/2/digital_objects/545326"><span class="cover"><span class="cv" style="--c:#2b2b30"><b>The Battle for An Lộc</b><i>Texas Tech University’s Vietnam Archive</i></span></span><span class="meta"><b>The Battle for An Lộc</b><small>Texas Tech University’s Vietnam Archive</small><span>U.S. Air Force study of the April–June 1972 battle.</span><em>Web page ↗</em></span></a><a class="book" href="https://www.jimgrimshawstudios.com/book"><span class="cover"><img src="images/jim-grimshaw-memoir.jpg" srcset="images/jim-grimshaw-memoir.jpg 1x, images/jim-grimshaw-memoir@2x.jpg 2x" alt="Cover of Jim Grimshaw’s memoir, A Matter of Integrity"></span><span class="meta"><b>A Matter of Integrity</b><small>James M. Grimshaw · Jim’s memoir</small><span>His book is available on Amazon.com in Kindle, paperback, and hardcover editions.</span><em>Web page ↗</em></span></a><a class="book" href="Vietnam_Honor_Flight_Flyer.pdf"><span class="cover"><span class="cv" style="--c:#e9e1cd"><b>Vietnam Honor Flight</b><i>Special Forces Association · Print the flyer</i></span></span><span class="meta"><b>Vietnam Honor Flight</b><small>Special Forces Association · Print the flyer</small><span>March 4 departure from the U.S. · March 5–14 in Vietnam · Dates subject to final flight arrangements.</span><em>PDF ↗</em></span></a></div></template><template id="tpl-sam"><article id="sam" class="bio"><div class="biohead"><a class="back" href="#people">← Back to the mission team</a><p class="label">Vietnam Honor Flight</p><h1>Samuel E. “Sam” Seetin Jr.</h1><p class="role">Lt. Col., U.S. Army Special Forces, retired · President, SFA Chapter 59</p></div><div class="photoset"><figure><img src="images/sam-nui-ba-den.jpg" srcset="images/sam-nui-ba-den.jpg 1x, images/sam-nui-ba-den@2x.jpg 2x" alt="Sam on Nui Ba Den, Vietnam."><figcaption>Sam on Nui Ba Den, Vietnam.</figcaption></figure><figure><img src="images/sam-a-team-1967.jpg" srcset="images/sam-a-team-1967.jpg 1x, images/sam-a-team-1967@2x.jpg 2x" alt="Special Forces A-Team in Vietnam, 1967. Sam has his hand on the shoulder of the LLDB major under the flag."><figcaption>Special Forces A-Team in Vietnam, 1967. Sam has his hand on the shoulder of the LLDB major under the flag.</figcaption></figure></div><div class="reader"><nav class="biolinks"><a href="#sam-story">Full biography ↓</a><a href="#sam-records">Articles &amp; records ↓</a></nav><section class="quick"><h2>At a glance</h2><h3>Service in Vietnam</h3><p>Sam served in Vietnam with the 5th Special Forces Group (Airborne). As executive officer of Detachment A-334 at Ton Le Chon, he took charge of the camp’s defense during the August 7, 1967 attack. He later commanded Detachment A-324 on Nui Ba Den, known as Black Virgin Mountain. There he led the Civilian Irregular Defense Group troops who defended the summit and its radio relay station.</p><h3>A lifetime of service</h3><p>Sam earned a BA at St. Benedict’s College and an MBA at Webster University. He served six years at the Army Operations Center and retired as a Special Forces lieutenant colonel in 1992. His military and Department of the Army civilian service spanned 53 years.</p><h3>Returning with a purpose</h3><p>As president of Special Forces Association Chapter 59, Sam brings firsthand knowledge of Ton Le Chon and Nui Ba Den to the planned Vietnam humanitarian mission. He hopes to help Vietnamese families locate the graves of relatives who died during the war.</p></section><section id="sam-story"><h2>The full biography</h2><h3>From radio operator to Special Forces officer</h3><p>Sam enlisted in 1960 and served as a mortar gunner and radio operator in the 101st Airborne Division. After qualifying in Morse code, he joined the 7th Special Forces Group (Airborne) as a radio operator and cryptographer. He later served in the 12th Group while attending college in Kansas. Officer Candidate School led to a commission and an assignment as an intelligence officer with the 3rd Group.</p><h3>Four assignments in Vietnam with the 5th Special Forces Group (Airborne)</h3><p>A-331, Loc Ninh. As detachment executive officer, Sam led patrols against Viet Cong and North Vietnamese Army forces near the Cambodian border.</p><p>A-334, Ton Le Chon. Sam arrived after the previous executive officer was kidnapped. He trained alongside the Civilian Irregular Defense Group troops and helped ensure they received their pay. He also worked with the Mike Force, South Vietnamese Rangers and MACV-SOG units. On August 7, 1967, an attack put the camp’s operations center out of action. Then a second lieutenant, Sam rallied the defenders and led the counterattack. He recalled burying men from both sides the following day.</p><p>A-324, Nui Ba Den. On Black Virgin Mountain, Sam commanded the detachment responsible for a long-range radio relay station overlooking War Zone C. He rehearsed the defense with 500 local troops and 30 U.S. Army radio operators while engineers strengthened the summit positions.</p><p>B-32, Tay Ninh. As the detachment personnel officer, Sam supported Mobile Guerrilla Force operations. During the 1968 Tet Offensive, he pulled his commander into a trench moments before a rocket struck where the commander had been standing.</p><h3>Army leadership and civilian service</h3><p>Sam commanded the headquarters company at the Special Warfare Center at Fort Bragg, qualified as a jumpmaster and commanded an infantry company along the Korean Demilitarized Zone. He earned a BA at St. Benedict’s College and an MBA at Webster University. In Alaska he planned communications for Exercise Jack Frost and supported Army Reserve construction projects, including ice bridges for Arctic operations. During six years at the Army Operations Center, he helped secure equipment for special operations units responding to crises in Grenada and Panama. He later helped modernize special operations equipment. After Desert Storm, he helped assemble a heavy brigade’s equipment in Kuwait for future contingencies. He served as materiel management chief for U.S. Army Special Operations Command before retiring as a lieutenant colonel in 1992.</p><p>As a senior Army civilian, Sam led an aviation operations center supporting troops in Somalia, Kosovo, Bosnia and Haiti. At U.S. Army Forces Command, he oversaw aircraft readiness for deploying units. His military and civilian service spanned 53 years. His honors include the Legion of Merit, two Bronze Star Medals (one for valor), the Air Medal and the Combat Infantryman Badge. The Secretary of the Army also recognized his distinguished civilian service.</p><h3>Returning to Vietnam</h3><p>As president of SFA Chapter 59, Sam brings his knowledge of the former camps to the planned humanitarian mission. He hopes to guide Vietnamese partners to places he remembers so families can learn where their relatives were buried.</p></section><section class="records" aria-labelledby="kennedy-heading">
+<h2 id="kennedy-heading">Kennedy and the Green Beret</h2>
+<p>On October 12, 1961, President John F. Kennedy met Brig. Gen. William P. Yarborough during a Special Forces demonstration at McKellar’s Pond, Fort Bragg, North Carolina. The visit helped establish the green beret as the officially recognized headgear of U.S. Army Special Forces.</p>
+<div class="history-materials">
+<figure><img src="images/kennedy-yarborough-collage.jpg" alt="Three photographs of President Kennedy and Brigadier General Yarborough at Fort Bragg." loading="lazy"><figcaption>Collage shared by Sam Seetin. Special Forces Association Collection. Card image by John Michael.</figcaption></figure>
+<figure><img src="images/kennedy-yarborough-card-reverse.jpg" alt="The reverse of the card describes the October 12, 1961 meeting and credits the SFA Collection and John Michael." loading="lazy"><figcaption>Historical notes and credits on the reverse of the card Sam shared.</figcaption></figure>
+</div>
+<a href="https://mail.arsof-history.org/articles/v2n2_yarborough_page_1.html">Read the U.S. Army Special Operations history of the visit</a>
+</section><section class="records" id="sam-records"><h2>Articles &amp; records</h2><p>The October 6, 1967 edition of <i>Pacific Stars and Stripes</i> profiled Special Forces on Núi Bà Đen. Sam also recalled his time on the mountain in <i>The Monkey on the Mountain</i>.</p><a href="https://www.specialforces78.com/emotions-anonymous/">“Emotions Anonymous” · Sam’s own account in the Sentinel ↗</a></section><div class="profilefoot"><a class="btn" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379">Donate to Vietnam Honor Flight</a><a href="#dovan">Meet Dovan Du Do →</a></div></div></article></template><template id="tpl-dovan"><article id="dovan" class="bio"><div class="biohead"><a class="back" href="#people">← Back to the mission team</a><p class="label">Vietnam Honor Flight</p><h1>Dovan Du Do</h1><p class="role">Combat interpreter · Detachment A-331, 5th Special Forces Group</p></div><div class="photoset"><figure><img src="images/dovan-wartime.jpg" srcset="images/dovan-wartime.jpg 1x, images/dovan-wartime@2x.jpg 2x" alt="Dovan, left, in a photograph he shared."><figcaption>Dovan, left, in a photograph he shared.</figcaption></figure><figure><img src="images/dovan-sf-counterparts.jpg" srcset="images/dovan-sf-counterparts.jpg 1x, images/dovan-sf-counterparts@2x.jpg 2x" alt="U.S. Special Forces and Vietnamese counterparts."><figcaption>U.S. Special Forces and Vietnamese counterparts.</figcaption></figure></div><div class="reader"><nav class="biolinks"><a href="#dovan-story">Full biography ↓</a><a href="#dovan-records">Video, articles &amp; records ↓</a></nav><section class="quick"><h2>At a glance</h2><h3>Alongside Special Forces</h3><p>Known during the war as Do Van Du, Dovan served as a combat interpreter at Loc Ninh with Detachment A-331, 5th Special Forces Group, from August 1967 to January 1969. He interpreted in camp and in the field. On September 20, 1968, he was wounded in a rocket attack and lost his left forearm and right leg.</p><h3>Rebuilding, then helping others</h3><p>After the war, Dovan studied architecture at the University of Washington and trained in software engineering in 1987. He became a software engineer and systems analyst. In 2003, he returned to Vietnam and helped launch an information technology training program for people with disabilities through Catholic Relief Services, working with the U.S. Embassy.</p><h3>A continuing humanitarian commitment</h3><p>Today, Dovan is a member of the Special Forces Association and is helping plan its humanitarian mission to Vietnam. He brings both his experience as a wartime interpreter and his years of helping Vietnamese people with disabilities prepare for careers in technology.</p></section><section id="dovan-story"><h2>The full biography</h2><h3>A combat interpreter at Loc Ninh</h3><p>On August 1, 1967, Dovan Du Do began serving as a combat interpreter with Detachment A-331 at Loc Ninh, near the Cambodian border. In the detachment’s records, his name appears in Vietnamese order, Do Van Du. His work took him into the field with the men of the A-Team as well as into the daily life of the Special Forces camp.</p><p>In a letter dated January 15, 1969, the detachment’s executive officer recorded Dovan’s service from August 1967 through January 1969. He also left a personal recollection of how Dovan approached his work. Whether in camp or out in the field, he wrote, Dovan performed his duties “with all his heart.”</p><h3>Wounded in September 1968</h3><p>On September 20, 1968, Dovan was wounded in a rocket attack. He lost his left arm below the elbow and his right leg above the knee. He spent several months at the Civilian Irregular Defense Group hospital. By January 1969 he had received prostheses, and the Army documented his medical discharge from the program.</p><p>Capt. Michael S. Ravitch, the Company A surgeon, wrote a recommendation for Dovan during his recovery. He singled out Dovan’s command of English, his readiness to learn and his optimism. He recommended him for work as an interpreter or for training in another field.</p><h3>From architecture to software engineering</h3><p>Dovan studied architecture at the University of Washington. In 1987 he trained in software engineering and went on to work as a software engineer and systems analyst. Years later, he drew on that experience to help other Vietnamese people with disabilities enter the technology field.</p><h3>Returning to Vietnam</h3><p>In 2003, Dovan returned to Vietnam and helped launch an information technology training program for people with disabilities through Catholic Relief Services, working with the U.S. Embassy. The program gave participants a way to develop technical skills they could use to earn a living.</p><p>Now a member of the Special Forces Association, Dovan is helping plan its humanitarian mission to Vietnam. He brings the perspective of a Vietnamese interpreter who served beside American Green Berets at Loc Ninh and who later returned to Vietnam to help train a new generation.</p></section><section class="records" id="dovan-records"><h2>Video, articles &amp; records</h2>
+<a href="https://www.youtube.com/watch?v=L_WZwNN4YAs">Watch Dovan Du Do on YouTube</a>
+<h3>January 15, 1969 · Letter from the A-331 executive officer</h3><p>The executive officer recorded Dovan’s service at Lộc Ninh from August 1967 to January 1969 and commended the dedication he showed in camp and in the field.</p><h3>December 9, 1969 · Letter from the Office of the Surgeon</h3><p>The Army surgeon confirmed Dovan’s wartime service, praised his reliability, and recommended him for civilian employment.</p></section><div class="profilefoot"><a class="btn" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379">Donate to Vietnam Honor Flight</a><a href="#sam">Meet Sam Seetin →</a></div></div></article></template><template id="tpl-jim"><article id="jim" class="bio"><div class="biohead"><a class="back" href="#people">← Back to the mission team</a><p class="label">Vietnam Honor Flight</p><h1>James M. “Jim” Grimshaw</h1><p class="role">Major, U.S. Army, retired · 5th Special Forces Group</p></div><div class="photoset">
+<figure><img src="images/jim-grimshaw-award.jpg" srcset="images/jim-grimshaw-award.jpg 1x, images/jim-grimshaw-award@2x.jpg 2x" alt="Jim Grimshaw at his award ceremony beside the Recondo insignia" loading="lazy"><figcaption>Jim Grimshaw award ceremony beside the Recondo insignia.</figcaption></figure>
+<figure><img src="images/jim-grimshaw-recondo-cadre.jpg" srcset="images/jim-grimshaw-recondo-cadre.jpg 1x, images/jim-grimshaw-recondo-cadre@2x.jpg 2x" alt="First official MACV Recondo School cadre photo" loading="lazy"><figcaption>First official MACV Recondo School cadre photo. Jim identified himself in the second row, on the right, beside the Australian SAS liaison NCO.</figcaption></figure>
+<figure><img src="images/recondo-insignia.jpg" srcset="images/recondo-insignia.jpg 1x, images/recondo-insignia@2x.jpg 2x" width="1150" height="865" alt="Jim Grimshaw, on the right, beside a triangular Recondo insignia." loading="lazy"><figcaption>Jim Grimshaw, on the right, beside a triangular Recondo insignia.</figcaption></figure></div><div class="reader"><nav class="biolinks"><a href="#jim-story">Full biography ↓</a><a href="#jim-records">Memoir, film &amp; interview ↓</a></nav><section class="quick"><h2>At a glance</h2><h3>Special Forces in Vietnam</h3><p>On May 22, 1966, Grimshaw was wounded while leading a Civilian Irregular Defense Group force. He continued to lead his men and earned the Purple Heart and a Bronze Star for valor. After his promotion to captain in September 1966, he transferred from Detachment A-341 at Bu Dop to the MACV Recondo School at Nha Trang. He arrived on October 1 as an original cadre member, Instructor No. 25. On his second tour, he commanded Company D, 2nd Battalion, 503rd Infantry, 173rd Airborne Brigade.</p><h3>Accounting for the missing</h3><p>In 1975, Grimshaw commanded the Joint Casualty Resolution Center’s field elements in Samae San, Thailand, working to account for American prisoners of war and those missing in action. He also commanded the Cambodian and Vietnamese Refugee Camp in Utapao. President Gerald Ford commended him for this work.</p><h3>After the Army</h3><p>Grimshaw served as president of the U.S. Army Ranger Association from 1999 to 2004. Georgia’s Military Veterans Hall of Fame recognized him for valor in 2021, and the U.S. Army Ranger Hall of Fame inducted him in 2023. His second career took him to film and television, including roles in Remember the Titans and We Were Soldiers. He tells his story in A Matter of Integrity.</p></section><section id="jim-story"><h2>The full biography</h2>
+<h3>From the 82nd Airborne to Special Forces</h3>
+<p>Jim Grimshaw graduated from Infantry Officer Candidate School and U.S. Army Ranger School in 1963. He served with the 82nd Airborne Division before joining Special Forces. Over the course of his career, he held command and staff assignments with the 5th, 6th and 7th Special Forces Groups.</p>
+<h3>First tour in Vietnam</h3>
+<p>As a Special Forces adviser with A-341 Bu Dop, Jim served alongside a Civilian Irregular Defense Group force. On May 22, 1966, when Viet Cong machine-gun fire pinned down his men, he singlehandedly charged the hostile machine gun position and neutralized it. Wounded by a grenade later in the fight, he continued leading the CIDG to rout the enemy force. For his actions that day he received the Purple Heart, the first of his two Bronze Stars for Valor, and the Vietnamese Cross of Gallantry with Bronze Star.</p>
+<h3>Recondo School and a second tour</h3>
+<p>In an account shared by Bud Gibson on January 14, 2026, Jim recalled that Col. Francis J. Kelly visited Detachment A-341 at Bu Dop in August 1966. Jim briefed Col. Kelly and gave him a tour of the camp. Upon his departure, Col. Kelly noted that Jim was on the captain&#x27;s list and said, &quot;Well, when you make captain, you&#x27;re coming to Nha Trang to work for me!&quot; Promoted to captain in September, Jim arrived at the MACV Recondo School in Nha Trang on October 1 as Instructor No. 25. He initially served as executive officer and handled personnel, logistics, engineering and funds. The cadre shared offices and vehicles with Project Delta (B-52). At the neighboring A-501 compound, Jim and a Vietnamese civilian with construction experience designed and built a classroom, offices and student barracks. Back in the United States, he served as a Ranger instructor and commanded the 1st Ranger Company at the Florida Ranger Camp. He returned to Vietnam to command Company D, 2nd Battalion, 503rd Infantry, 173rd Airborne Brigade, and earned a second Bronze Star for Valor and Vietnamese Cross of Gallantry with Palm, 1968-1969.</p>
+<h3>Accounting for the missing</h3>
+<p>Jim commanded the Field Elements of the Joint Casualty Resolution Center in Samae San, Thailand, in 1975. His work brought him into the effort to account for American prisoners of war and service members missing in action. He also commanded the Cambodian and Vietnamese Refugee Camp in Utapao, Thailand. President Gerald R. Ford recognized his service with a letter of commendation.</p>
+<h3>Pacific special operations</h3>
+<p>After his tour with the 7th Special Forces Group as the Group S3, Jim went on to a senior special operations assignment with U.S. Pacific Command in 1979. He was an original member, known as a plank holder, of Special Operations Command Pacific in 1983. His decorations included the Legion of Merit, the Purple Heart, four Bronze Star Medals, two Air Medals and two Vietnamese Crosses of Gallantry. He earned both the Special Forces Tab and the Ranger Tab, as well as the Master Combat Infantryman Badge, the Master Parachutist Badge and six foreign parachutist wings.</p>
+<h3>Service to the Ranger community</h3>
+<p>After retiring from the Army as a major, Jim continued to serve fellow Rangers. He was president of the U.S. Army Ranger Association from 1999 to 2004. He was inducted into the Georgia Military Veterans Hall of Fame for Valor in 2021. In 2023 he entered the U.S. Army Ranger Hall of Fame.</p>
+<h3>On screen and in his own words</h3>
+<p>Jim also built a decades-long career as a character actor. A member of the Screen Actors Guild since 1981, he appeared in Magnum, P.I., Days of Thunder, The People vs. Larry Flynt, Chasers, Chill Factor, Fallen, The Gingerbread Man, Remember the Titans and We Were Soldiers.</p>
+<p>He wrote the poem <cite>Voices From The Wall</cite> based on his first visit to the Vietnam War Memorial. He recently narrated it on the short film of the same title. The film was a Finalist in the Military &amp; Veteran Film Festival in Los Angeles in November 2026. Visit <a href="https://www.jimgrimshawstudios.com/">www.jimgrimshawstudios.com</a> to view this film.</p>
+<p>In his book <cite>A Matter of Integrity</cite>, he recounts his life in uniform and his work in film and television. His book is available on Amazon.com in Kindle, paperback, and hardcover editions. Autographed copies are available on his website <a href="https://www.jimgrimshawstudios.com/book">www.jimgrimshawstudios.com</a>. His book publishing team is Origin Works, LLC.</p>
+</section><section class="records" aria-labelledby="jim-award-heading">
+<h2 id="jim-award-heading">Bronze Star Medal with “V” Device</h2>
+<p>On May 22, 1966, First Lieutenant James M. Grimshaw was advising a Civilian Irregular Defense Group force near Thuan Kiem, Republic of Vietnam. The award citation recounts that enemy machine-gun fire disrupted the force just after the lead helicopter landed. Grimshaw charged the position alone and neutralized it. The citation credits his action with forcing the opposing troops to withdraw from their primary positions and rallying the soldiers he advised.</p>
+<p><b>From the citation:</b> “This heroic act forced the insurgents to withdraw from their primary positions and inspired the indigenous soldiers in such a manner that they increased their efforts and routed the remaining Viet Cong.”</p>
+<p><small>Headquarters, United States Army Vietnam · General Orders No. 5411 · August 19, 1966.</small></p>
+</section><section class="records" id="jim-records"><h2>Memoir, film &amp; interview</h2><a href="https://www.jimgrimshawstudios.com/book">A Matter of Integrity · Jim’s memoir</a><a href="https://www.youtube.com/watch?v=LEbiSzLmtRw">Watch Jim’s interview about the MACV Recondo School</a>
+<a href="https://www.jimgrimshawstudios.com/">Explore <cite>Voices From The Wall</cite></a>
+<div class="photoset">
+<figure><img src="images/jim-grimshaw-memoir.jpg" srcset="images/jim-grimshaw-memoir.jpg 1x, images/jim-grimshaw-memoir@2x.jpg 2x" alt="Cover of Jim Grimshaw’s memoir, A Matter of Integrity" loading="lazy"><figcaption>Jim Grimshaw’s memoir</figcaption></figure>
+<figure><img src="images/jim-grimshaw-voices-from-the-wall.jpg" srcset="images/jim-grimshaw-voices-from-the-wall.jpg 1x, images/jim-grimshaw-voices-from-the-wall@2x.jpg 2x" alt="Voices From The Wall film poster" loading="lazy"><figcaption>Voices From The Wall</figcaption></figure></div></section><div class="profilefoot"><a class="btn" href="https://teamhouse.specialforcesassociation.org/content.aspx?page_id=305&amp;club_id=404269&amp;item_id=15379">Donate to Vietnam Honor Flight</a><a href="#people">Back to the mission team</a></div></div></article></template>
+
+<script>
+'use strict';
+{
+const DATA={"label": "Planned travel · March 4–14, 2027", "motto": "De Oppresso Liber", "tag": ["We stand on their shoulders.", "Let’s send them back together."], "para": "Vietnam-era Green Berets are returning to Vietnam to work with Vietnamese partners and help families find the graves of loved ones lost in the war. For the veterans, the return is also a chance to heal and to seek answers about fellow Americans who fell in the war.", "goal": "$118,000 overall goal", "persons": [{"id": "sam", "name": "Sam Seetin", "tag": "Green Beret · 5th Special Forces Group", "read": "Read Sam’s profile →", "thumb": "sam-card.jpg", "alt": "Sam on Nui Ba Den during the war"}, {"id": "dovan", "name": "Dovan Du Do", "tag": "Combat interpreter · A-331, Loc Ninh", "read": "Read Dovan’s profile →", "thumb": "dovan-card.jpg", "alt": "Dovan on the left in a wartime photograph"}, {"id": "jim", "name": "Jim Grimshaw", "tag": "MACV Recondo School · Instructor No. 25", "read": "Read Jim’s profile →", "thumb": "jim-grimshaw-flag.jpg", "alt": "Color photograph of Jim Grimshaw with two other uniformed men beneath a U.S. flag"}], "team": [["Nate Rehl", "Special Forces Association Vice President"], ["Jennifer Stelling", "Committee Outreach, Vietnam Honor Flight"]], "route": ["San Francisco", "Ho Chi Minh City", "An Lộc", "Núi Bà Đen", "Tống Lê Chân", "Lộc Ninh", "Hà Nội", "Ho Chi Minh City", "San Francisco"], "quote": "“I am sure that the Green Beret will be a mark of distinction in the trying times ahead.”", "cite": "President John F. Kennedy to Brig. Gen. William P. Yarborough, October 1961", "gal": [{"img": "loc-ninh-airstrip.jpg", "t": "Lộc Ninh camp and airstrip", "s": "October–November 1967 · U.S. Army photograph"}, {"img": "nui-ba-den-camp.jpg", "t": "The camp atop Núi Bà Đen", "s": "Published August 1967 · Capt. B. R. Bland, U.S. Army"}, {"img": "sam-monkey-nui-ba-den.jpg", "t": "Sam Seetin on Núi Bà Đen", "s": "Vietnam War · Photo from Sam’s profile"}, {"img": "an-loc-defender-1972.jpg", "t": "A South Vietnamese defender at An Lộc", "s": "1972 · Reproduced in James H. Willbanks’s Army study"}], "ins": [{"img": "5th-sfg-flash-hd.png", "t": "5th Special Forces Group beret flash"}, {"img": "recondo-patch-hd.png", "t": "MACV Recondo School insignia"}, {"img": "173rd-airborne-ssi-hd.png", "t": "173rd Airborne Brigade shoulder insignia"}], "dates": "March 4 departure from the U.S. · March 5–14 in Vietnam · Dates subject to final flight arrangements.", "films": [{"url": "https://www.youtube.com/watch?v=wXwxvrVvQew", "title": "Tây Ninh West Base Camp and the Núi Bà Đen area", "desc": "Period home movies · 1967 · Views of the area around Black Virgin Mountain.", "yt": "wXwxvrVvQew"}, {"url": "https://www.criticalpast.com/video/65675021012_Nui-Ba-Den-Mountain-assault_United-States-soldiers_reads-newspaper_sweep-down-mountainside", "title": "On the summit of Núi Bà Đen", "desc": "CriticalPast · January 1970 · Two minutes of silent film showing soldiers and the bunkered summit.", "yt": ""}, {"url": "https://www.youtube.com/watch?v=1CDTYJllfqM", "title": "Highway 13 near An Lộc", "desc": "AP Archive · May 1972 · Period news footage of South Vietnamese forces on Highway 13 and an interview with a U.S. military adviser.", "yt": "1CDTYJllfqM"}, {"url": "https://www.youtube.com/watch?v=fSYX7zBWitc", "title": "Năm 1972 lịch sử (Historic 1972)", "desc": "Vietnamese military documentary · Released in 1975 · Includes wartime footage filmed at Lộc Ninh and along Highway 13. Vietnamese narration.", "yt": "fSYX7zBWitc"}, {"url": "https://www.youtube.com/watch?v=_7y_l8gswuw", "title": "The Hidden War in Vietnam", "desc": "U.S. National Archives · Period U.S. Army film showing how Special Forces teams lived and worked in South Vietnam.", "yt": "_7y_l8gswuw"}, {"url": "https://www.youtube.com/watch?v=LEbiSzLmtRw", "title": "Jim Grimshaw on the MACV Recondo School", "desc": "Veteran interview · Jim’s firsthand account of the school.", "yt": "LEbiSzLmtRw"}, {"url": "https://www.youtube.com/watch?v=L_WZwNN4YAs", "title": "Watch Dovan Du Do on YouTube", "desc": "Video from Dovan Du Do’s profile.", "yt": "L_WZwNN4YAs"}], "books": [{"url": "https://history.army.mil/portals/143/Images/Publications/catalog/90-23-1.pdf", "title": "U.S. Army Special Forces, 1961–1971", "src": "U.S. Army Center of Military History", "desc": "Illustrated history by Col. Francis J. Kelly with photographs, maps, and accounts of Special Forces camps and operations.", "kind": "PDF"}, {"url": "https://webdoc.sub.gwdg.de/ebook/p/2005/CMH_2/www.army.mil/cmh-pg/books/vietnam/90-23/90-23ac.htm", "title": "List of Special Forces camps, 1961–1971", "src": "Appendix C of the Army history", "desc": "Search the official camp names, unit designations, provinces, and changes over time.", "kind": "Web page"}, {"url": "https://vva.vietnam.ttu.edu/images.php?img=%2Fimages%2F069%2F0690111001c.pdf", "title": "Tống Lê Chân after-action report", "src": "Texas Tech University’s Vietnam Archive", "desc": "The U.S. Army report on the August 7, 1967 attack at the camp.", "kind": "PDF"}, {"url": "https://vva.vietnam.ttu.edu/repositories/2/digital_objects/545326", "title": "The Battle for An Lộc", "src": "Texas Tech University’s Vietnam Archive", "desc": "U.S. Air Force study of the April–June 1972 battle.", "kind": "Web page"}, {"url": "https://www.jimgrimshawstudios.com/book", "title": "A Matter of Integrity", "src": "James M. Grimshaw · Jim’s memoir", "desc": "His book is available on Amazon.com in Kindle, paperback, and hardcover editions.", "kind": "Web page", "cover": "jim-grimshaw-memoir.jpg"}, {"url": "Vietnam_Honor_Flight_Flyer.pdf", "title": "Vietnam Honor Flight", "src": "Special Forces Association · Print the flyer", "desc": "March 4 departure from the U.S. · March 5–14 in Vietnam · Dates subject to final flight arrangements.", "kind": "PDF"}]};
+const $=s=>document.querySelector(s);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches, coarse=matchMedia('(pointer: coarse)').matches;
+if(coarse) document.documentElement.classList.add('touch');
+const D2R=Math.PI/180, P=(th,r)=>[r*Math.cos(th*D2R),-r*Math.sin(th*D2R)], faceC=(x,z)=>Math.atan2(-x,-z);
+if(!coarse) $('#how').textContent='Drag to look around. Walk with W A S D or the arrow keys, press E to read an exhibit, or click any exhibit to walk to it.';
+
+/* ---------- exhibits, in tour order around the rotunda ---------- */
+const per=Object.fromEntries(DATA.persons.map(p=>[p.id,p]));
+const EX=[
+  {id:'memorial',title:'Vietnam Honor Flight',label:'Explore the memorial',th:90,r:12.2,view:5.4,reach:8,hit:5,group:'The memorial'},
+  {id:'sam',title:per.sam.name,sub:per.sam.tag,label:per.sam.read,th:125,r:10.5,view:6.6,group:'Meet the people going back'},
+  {id:'dovan',title:per.dovan.name,sub:per.dovan.tag,label:per.dovan.read,th:155,r:10.5,view:6.6,group:'Meet the people going back'},
+  {id:'jim',title:per.jim.name,sub:per.jim.tag,label:per.jim.read,th:185,r:10.5,view:6.6,group:'Meet the people going back'},
+  {id:'journey',title:'Explore the proposed journey',label:'Explore the proposed journey',th:217,r:10.5,view:6.4,hit:2.4,group:'The mission'},
+  {id:'archive',title:'Historical Media',label:'Open the Historical Media',th:252,r:11.8,view:6.4,reach:6,hit:4,group:'The archive'},
+  {id:'theater',title:'Film and interviews',sub:'Museum theater',label:'Watch the films',th:288,r:11.6,view:6.4,reach:6,hit:3,group:'The archive'},
+  {id:'insignia',title:'Insignia',sub:'Display cases',label:'Study the insignia',th:322,r:10.2,view:6.6,tpl:'archive',anchor:'insignia-h',hit:2.6,group:'The archive'},
+  {id:'library',title:'Digital library',sub:'Books and records',label:'Open the library',th:352,r:11,view:6.6,reach:5.5,hit:2.6,group:'The archive'},
+  {id:'team',title:'Meet the team',label:'Meet the team',th:20,r:10,view:6.8,group:'The mission'},
+  {id:'donate',title:'Help fund this trip',label:'Help fund this trip',th:50,r:10,view:6.8,group:'The mission'},
+];
+for(const e of EX){ [e.x,e.z]=P(e.th,e.r); [e.vx,e.vz]=P(e.th,e.view); e.reach=e.reach||4.8; e.hit=e.hit||1.9; e.tpl=e.tpl||e.id; e.done=false; }
+let saved={}; try{ saved=JSON.parse(localStorage.getItem('hf-visited')||'{}'); }catch(e){}
+for(const e of EX) e.done=!!saved[e.id];
+
+/* ---------- UI: panels, mission list, toast ---------- */
+const panel=$('#panel'), pbody=$('#pbody'), menu=$('#menu');
+let openEx=null;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
+function progress(){
+  const n=EX.filter(e=>e.done).length; $('#prog').textContent=n+'/'+EX.length; $('#meter').style.width=(n/EX.length*100)+'%';
+  const groups={}; for(const e of EX)(groups[e.group]=groups[e.group]||[]).push(e);
+  $('#mlist').innerHTML=Object.entries(groups).map(([g,list])=>`<h3>${g}</h3><ol>${list.map(e=>`<li class="${e.done?'done':''}"><button type="button" data-go="${e.id}"><span class="ck">${e.done?'✓':''}</span>${per[e.id]?`<img class="th" src="images/${per[e.id].thumb}" alt="${per[e.id].alt}">`:''}<span><b>${e.title}</b>${e.sub?`<small>${e.sub}</small>`:''}</span></button></li>`).join('')}</ol>`).join('');
+  try{ localStorage.setItem('hf-visited',JSON.stringify(Object.fromEntries(EX.filter(e=>e.done).map(e=>[e.id,1])))); }catch(e){}
+}
+function openPanel(e){
+  openEx=e; closeMenu(); closeHelp();
+  $('#ptitle').textContent=e.title;
+  pbody.replaceChildren($('#tpl-'+e.tpl).content.cloneNode(true));
+  const nx=nextEx(e); if(nx){ const r=document.createElement('div'); r.className='nextrow'; r.innerHTML=`<button class="btn ghost" type="button" data-go="${nx.id}" data-open="1">Next: ${nx.title} ›</button>`; pbody.append(r); }
+  panel.classList.add('open'); panel.scrollTop=0;
+  if(e.anchor) requestAnimationFrame(()=>pbody.querySelector('#'+e.anchor)?.scrollIntoView());
+  if(e.id==='theater') initTheater();
+  tutPanelOpened();
+  if(!e.done){ e.done=true; progress(); const n=EX.filter(x=>x.done).length; const dn=EX.find(x=>x.id==='donate').done;
+    toast(n===EX.length?'Mission complete. Thank you for walking the memorial.':(n===6&&!dn?'Whenever you are ready, the gold-lit stele is where you can help fund this trip.':`Exhibit ${n} of ${EX.length} visited`)); }
+  setTimeout(()=>$('#pclose').focus({preventScroll:true}),350);
+}
+function closePanel(){ panel.classList.remove('open'); openEx=null; }
+function openMenu(){ closePanel(); closeHelp(); progress(); menu.classList.add('open'); setTimeout(()=>$('#mclose').focus({preventScroll:true}),350); }
+function closeMenu(){ menu.classList.remove('open'); }
+function nextEx(from){ const i=from?EX.indexOf(from):-1; for(let k=1;k<=EX.length;k++){ const e=EX[(i+k)%EX.length]; if(!e.done) return e; } return from?EX[(i+1)%EX.length]:EX[0]; }
+const help=$('#help');
+function openHelp(){ closePanel(); closeMenu(); help.classList.add('open'); setTimeout(()=>$('#hclose').focus({preventScroll:true}),350); }
+function closeHelp(){ help.classList.remove('open'); }
+$('#helpBtn').onclick=()=>help.classList.contains('open')?closeHelp():openHelp(); $('#hclose').onclick=closeHelp;
+$('#replayTut').onclick=()=>{ closeHelp(); tutStart(); };
+$('#pclose').onclick=closePanel; $('#mclose').onclick=closeMenu; $('#missionBtn').onclick=()=>menu.classList.contains('open')?closeMenu():openMenu();
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-go]'); if(b){ const e=EX.find(x=>x.id===b.dataset.go); closeMenu(); closePanel(); glideTo(e,true); return; }
+  const a=ev.target.closest('#pbody a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute('href').slice(1); ev.preventDefault();
+  const e=EX.find(x=>x.id===id); if(e){ closePanel(); glideTo(e,true); return; }
+  if(id==='people'||id==='home'){ openMenu(); return; }
+  pbody.querySelector('#'+CSS.escape(id))?.scrollIntoView({behavior:rm?'auto':'smooth'});
+});
+addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ closePanel(); closeMenu(); closeHelp(); }
+  if(openEx&&openEx.id==='theater'&&panel.classList.contains('open')&&(ev.key==='ArrowLeft'||ev.key==='ArrowRight')&&!ev.target.closest?.('input,textarea')){ ev.preventDefault(); setReel(reelI+(ev.key==='ArrowRight'?1:-1)); } });
+
+/* ---------- insignia downloads: plain links on your own site; inside Claude the viewer confirms each save ---------- */
+let saver=null;
+if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('downloads').then(ns=>{ saver=ns; if(!ns) document.documentElement.classList.add('no-dl'); }).catch(()=>document.documentElement.classList.add('no-dl'));
+}
+document.addEventListener('click',async ev=>{ const a=ev.target.closest('.dl a'); if(!a||!window.claude) return; ev.preventDefault(); if(!saver) return;
+  const name=a.getAttribute('download');
+  try{ const b=await (await fetch(a.href)).blob(); await saver.save({filename:name,data:b}); toast('Saved '+name); }
+  catch(e){ if(e&&e.code==='declined') return; toast(e&&e.code==='rate_limited'?'One moment, then try again.':'That file could not be saved here.'); } });
+
+/* ---------- museum theater: one screen, step left and right through the films ---------- */
+const FILMS=DATA.films, NF=FILMS.length; let reelI=0, screenUpd=null;
+function setReel(i){ reelI=((i%NF)+NF)%NF; if(screenUpd) screenUpd(); syncTheater(); }
+function syncTheater(){
+  const scr=pbody.querySelector('#tvScreen'); if(!scr) return;
+  const f=FILMS[reelI]; scr.querySelector('iframe')?.remove();
+  const th=scr.querySelector('#tvThumb'); if(f.yt){ th.hidden=false; th.onerror=()=>{th.hidden=true;}; th.src=`https://i.ytimg.com/vi/${f.yt}/hqdefault.jpg`; } else { th.hidden=true; th.removeAttribute('src'); }
+  scr.querySelector('#tvCard').hidden=false;
+  $('#tvCount').textContent=`Film ${reelI+1} of ${NF}`; $('#tvTitle').textContent=f.title; $('#tvMeta').textContent=f.desc;
+  const out=$('#tvOut'); out.href=f.url; out.textContent=f.yt?'Open on YouTube ↗':(f.url.includes('criticalpast')?'Watch on CriticalPast ↗':'Open the film ↗');
+  $('#tvPlay').hidden=!f.yt;
+  [...$('#tvDots').children].forEach((b,k)=>b.toggleAttribute('aria-current',k===reelI));
+  pbody.querySelectorAll('.reel li').forEach(li=>li.classList.toggle('on',li.querySelector('a')?.href===new URL(f.url,location.href).href));
+}
+function initTheater(){
+  $('#tvDots').innerHTML=FILMS.map((f,k)=>`<button type="button" aria-label="Film ${k+1}: ${f.title.replace(/"/g,'&quot;')}"></button>`).join('');
+  $('#tvDots').onclick=ev=>{ const b=ev.target.closest('button'); if(b) setReel([...b.parentNode.children].indexOf(b)); };
+  $('#tvPrev').onclick=()=>setReel(reelI-1); $('#tvNext').onclick=()=>setReel(reelI+1);
+  $('#tvPlay').onclick=()=>{ const f=FILMS[reelI]; if(!f.yt) return; const scr=$('#tvScreen');
+    const fr=document.createElement('iframe'); fr.src=`https://www.youtube-nocookie.com/embed/${f.yt}?autoplay=1&rel=0&playsinline=1`; fr.title=f.title;
+    fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen=true; scr.append(fr); $('#tvCard').hidden=true; $('#tvPlay').hidden=true; };
+  const scr=$('#tvScreen'); let sx=null;
+  scr.addEventListener('pointerdown',e=>{ sx=e.clientX; });
+  scr.addEventListener('pointerup',e=>{ if(sx!==null&&Math.abs(e.clientX-sx)>50) setReel(reelI+(e.clientX<sx?1:-1)); sx=null; });
+  scr.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('#tvPlay').click(); } });
+  pbody.querySelectorAll('.reel a').forEach(a=>a.addEventListener('click',ev=>{ const k=FILMS.findIndex(f=>new URL(f.url,location.href).href===a.href); if(k<0) return; ev.preventDefault(); setReel(k); scr.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'}); }));
+  syncTheater();
+}
+$('#fPrev').onclick=()=>setReel(reelI-1); $('#fNext').onclick=()=>setReel(reelI+1);
+
+/* ---------- first-time tutorial: three short steps, big type, checks itself off ---------- */
+const ART={
+  look:`<svg viewBox="0 0 88 88" width="88" height="88"><rect x="6" y="14" width="76" height="60" rx="10" fill="none" stroke="#e3e6e1" stroke-opacity=".55" stroke-width="2"/><g class="sw"><circle cx="58" cy="44" r="12" fill="#cdae72"/></g><path d="M34 44h-8m0 0 5-5m-5 5 5 5M74 44h6" stroke="#e3e6e1" stroke-width="2" fill="none"/></svg>`,
+  stick:`<svg viewBox="0 0 88 88" width="88" height="88"><circle cx="44" cy="48" r="34" fill="none" stroke="#cdae72" stroke-width="3"/><g class="pu"><circle cx="44" cy="48" r="15" fill="#e3e6e1"/></g><path d="M44 6v8m-5-3 5-5 5 5" stroke="#e3e6e1" stroke-width="2" fill="none"/></svg>`,
+  mouse:`<svg viewBox="0 0 88 88" width="88" height="88"><g class="sw"><rect x="28" y="14" width="32" height="50" rx="16" fill="#e3e6e1"/><rect x="28" y="14" width="16" height="18" rx="8" fill="#cdae72"/><path d="M44 14v18M28 32h32" stroke="#070909" stroke-width="2"/></g><path d="M10 76h68m-62-5-6 5 6 5m62-10 6 5-6 5" stroke="#e3e6e1" stroke-width="2" fill="none"/></svg>`,
+  keys:`<div style="text-align:center;line-height:1;white-space:nowrap"><kbd class="hot">W</kbd><br><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>`,
+  visit:`<svg viewBox="0 0 88 88" width="88" height="88"><g class="be"><path d="M44 8 66 34 44 60 22 34Z" fill="none" stroke="#cdae72" stroke-width="4"/></g><rect x="16" y="66" width="56" height="16" rx="2" fill="#cdae72"/></svg>`
+};
+const TUT=coarse?[
+  {k:'look',h:'Look around',p:'Slide your right thumb across the right side of the screen. The view turns with your thumb.',art:ART.look},
+  {k:'walk',h:'Walk',p:'Put your left thumb on the circle at the lower left and push it up. Let go to stop.',art:ART.stick},
+  {k:'visit',h:'Visit an exhibit',p:'Tap an exhibit or its gold diamond and you will walk there. Then tap the gold button to read it.',art:ART.visit},
+]:[
+  {k:'look',h:'Look around',p:'Click and drag with your mouse. The view turns as you drag.',art:ART.mouse},
+  {k:'walk',h:'Walk',p:'Press W or the up arrow to walk forward. A and D step sideways. The left and right arrows turn.',art:ART.keys},
+  {k:'visit',h:'Visit an exhibit',p:'Click an exhibit or its gold diamond to walk there. Then press E, or click the gold button, to read it.',art:ART.visit},
+];
+const tut={on:false,i:0,acc:0,ok:false,yaw:0,x:0,z:0};
+const tutEl=$('#tut'), root=document.documentElement;
+function tutShow(i){
+  tut.i=i; tut.acc=0; tut.ok=false; tut.yaw=pl.yaw; tut.x=pl.x; tut.z=pl.z;
+  const t=TUT[i]; $('#tutArt').innerHTML=t.art; $('#tutStep').textContent=`Step ${i+1} of ${TUT.length}`; $('#tutH').textContent=t.h; $('#tutP').textContent=t.p;
+  $('#tutNext').textContent=i===TUT.length-1?'Finish':'Next'; [...$('#tutDots').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+  root.classList.remove('tut-look','tut-walk','tut-visit'); root.classList.add('tut-'+t.k);
+}
+function tutStart(){ if(!started) return; tut.on=true; tutEl.hidden=false; root.classList.remove('tut-done'); tutShow(0); }
+function tutEnd(skipped){ tut.on=false; tutEl.hidden=true; root.classList.remove('tut-look','tut-walk','tut-visit'); root.classList.add('tut-done');
+  try{ localStorage.setItem('hf-tutorial','done'); }catch(e){} if(!skipped) toast('You are ready. Tap ? any time to see the controls.'); }
+function tutGood(){ if(tut.ok) return; tut.ok=true; $('#tutStep').innerHTML='<span class="ok">✓ Well done</span>'; setTimeout(()=>{ if(!tut.on) return; tut.i<TUT.length-1?tutShow(tut.i+1):tutEnd(); },1100); }
+function tutTick(glide){ if(!tut.on||tut.ok) return; const t=TUT[tut.i];
+  if(t.k==='look'){ tut.acc+=Math.abs(pl.yaw-tut.yaw); if(tut.acc>1.1) tutGood(); }
+  if(t.k==='walk'&&!glide){ tut.acc+=Math.hypot(pl.x-tut.x,pl.z-tut.z); if(tut.acc>2.2) tutGood(); }
+  tut.yaw=pl.yaw; tut.x=pl.x; tut.z=pl.z; }
+function tutPanelOpened(){ if(tut.on){ tutEnd(); } }
+$('#tutNext').onclick=()=>{ tut.i<TUT.length-1?tutShow(tut.i+1):tutEnd(); };
+$('#tutSkip').onclick=()=>tutEnd(true);
+progress(); $('#mctaGoal').textContent=DATA.goal;
+
+/* ---------- player, camera, input ---------- */
+const pl={x:0,z:4.2,yaw:0,pitch:-.05,vx:0,vz:0,bob:0};
+const keys=new Set();
+const typing=()=>panel.classList.contains('open')||menu.classList.contains('open')||$('#help').classList.contains('open');
+addEventListener('keydown',e=>{ if(typing()&&!['Escape'].includes(e.key)) return; keys.add(e.key.toLowerCase());
+  if(near&&started&&(e.key==='e'||e.key==='E'||(e.key==='Enter'&&document.activeElement===document.body))){ e.preventDefault(); openPanel(near); } });
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+addEventListener('blur',()=>keys.clear());
+let glide=null;
+function glideTo(e,open){
+  const yaw=Math.atan2(e.x-e.vx,-(e.z-e.vz));
+  const d=Math.hypot(e.vx-pl.x,e.vz-pl.z);
+  glide={x0:pl.x,z0:pl.z,y0:pl.yaw,p0:pl.pitch,x1:e.vx,z1:e.vz,y1:pl.yaw+((yaw-pl.yaw+Math.PI*3)%(Math.PI*2)-Math.PI),t:0,dur:rm?0.001:Math.max(.8,Math.min(3.2,d/3.2)),e,open};
+}
+const stick={id:null,x:0,y:0,dx:0,dy:0}, look={id:null,x:0,y:0}, taps=new Map();
+const cv=$('#gl'), baseEl=$('#stickBase'), knob=baseEl.firstChild;
+cv.addEventListener('pointerdown',ev=>{
+  cv.setPointerCapture(ev.pointerId);
+  taps.set(ev.pointerId,{x:ev.clientX,y:ev.clientY,t:performance.now()});
+  if(ev.pointerType==='touch'&&stick.id===null&&ev.clientX<innerWidth*.45&&ev.clientY>innerHeight*.45){
+    const r=baseEl.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, near=Math.hypot(ev.clientX-cx,ev.clientY-cy)<r.width;
+    stick.id=ev.pointerId; stick.x=near?cx:ev.clientX; stick.y=near?cy:ev.clientY; stick.dx=stick.dy=0; baseEl.classList.add('on');
+    if(near) moveStick(ev.clientX,ev.clientY);
+  } else if(look.id===null){ look.id=ev.pointerId; look.x=ev.clientX; look.y=ev.clientY; }
+});
+cv.addEventListener('pointermove',ev=>{
+  if(ev.pointerId===stick.id){ moveStick(ev.clientX,ev.clientY); }
+  else if(ev.pointerId===look.id){ const s=ev.pointerType==='touch'?.0062:.0042; pl.yaw+=(ev.clientX-look.x)*s; pl.pitch=Math.max(-.6,Math.min(.5,pl.pitch-(ev.clientY-look.y)*s)); look.x=ev.clientX; look.y=ev.clientY;
+    if(Math.hypot(ev.clientX-taps.get(ev.pointerId)?.x,ev.clientY-taps.get(ev.pointerId)?.y)>8) glide=null; }
+});
+function moveStick(px,py){ let dx=px-stick.x, dy=py-stick.y; const m=Math.hypot(dx,dy), R=52; if(m>R){dx*=R/m;dy*=R/m;}
+  stick.dx=Math.abs(dx)<6?0:dx/R; stick.dy=Math.abs(dy)<6?0:dy/R; knob.style.transform=`translate(${dx}px,${dy}px)`; if(stick.dx||stick.dy) glide=null; }
+function up(ev){
+  const t=taps.get(ev.pointerId); taps.delete(ev.pointerId);
+  if(ev.pointerId===stick.id){ stick.id=null; stick.dx=stick.dy=0; knob.style.transform=''; baseEl.classList.remove('on'); }
+  else if(ev.pointerId===look.id){ look.id=null; }
+  if(t&&ev.type==='pointerup'&&Math.hypot(ev.clientX-t.x,ev.clientY-t.y)<9&&performance.now()-t.t<400&&window.pick) window.pick(ev.clientX,ev.clientY);
+}
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+$('#act').onclick=()=>near&&openPanel(near);
+$('#next').onclick=()=>{ const e=nextEx(near||openEx); closePanel(); glideTo(e,true); };
+
+/* ---------- WebGL 2 engine ---------- */
+let gl=null; try{ gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'}); }catch(e){}
+const intro=$('#intro'), startBtn=$('#start');
+/* caffeinate: keep the screen awake while the memorial is open */
+let wl=null; async function keepAwake(){ if('wakeLock' in navigator){ try{ wl=await navigator.wakeLock.request('screen'); }catch(e){} } }
+keepAwake(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) keepAwake(); });
+const autoBtn=$('#autoNext'), vo=$('#vo');
+const tour=[['memorial','The memorial — where the story begins.'],['team','Meet the men going back.'],['journey','The road to Vietnam.'],['archive','Photos and records from the war.'],['theater','Their films and interviews.'],['donate','Help fund the trip.']];
+let ti=0;
+autoBtn.onclick=()=>{ if(ti>=tour.length){ autoBtn.hidden=true; return; }
+  const step=tour[ti], e=EX.find(x=>x.id===step[0]); closePanel(); closeMenu(); toast(step[1]);
+  autoBtn.textContent=(ti+1<tour.length)?'Next →':'Finish ✓'; glideTo(e,true); ti++;
+  try{ vo.play(); }catch(e2){} };
+const tryVo=()=>{ try{ vo.play(); }catch(e){} window.removeEventListener('pointerdown',tryVo); };
+window.addEventListener('pointerdown',tryVo);
+startBtn.onclick=()=>{ intro.classList.add('gone'); started=true; autoBtn.hidden=false; try{ vo.play(); }catch(e){} let seen=false; try{ seen=localStorage.getItem('hf-tutorial')==='done'; }catch(e){} if(seen) root.classList.add('tut-done'); else setTimeout(tutStart,gl&&!rm?3500:700); if(gl&&!rm){ pl.z=9.2; pl.pitch=-.26; glide={x0:0,z0:9.2,y0:0,p0:-.26,x1:0,z1:4.2,y1:0,p1:-.04,t:0,dur:3.4,e:null}; } setTimeout(()=>intro.remove(),1000); };
+let started=false, near=null;
+if(!gl){
+  $('#lt').textContent='This device cannot draw the 3D memorial, but every exhibit is open in the Mission list.';
+  $('#lb').style.width='100%'; startBtn.disabled=false; startBtn.textContent='Open the exhibits'; startBtn.onclick=()=>{ intro.remove(); openMenu(); };
+} else { try{ main(); }catch(err){ console.error(err); $('#lt').textContent='The 3D memorial could not start; every exhibit is open in the Mission list.'; $('#lb').style.width='100%'; startBtn.disabled=false; startBtn.textContent='Open the exhibits'; startBtn.onclick=()=>{ intro.remove(); openMenu(); }; } }
+
+function main(){
+const VS=`#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU;
+uniform mat4 uVP,uM; uniform float uMirror; invariant gl_Position;
+out vec3 vW; out vec3 vN; out vec2 vU;
+void main(){ vec4 w=uM*vec4(aP,1.); vec3 n=mat3(uM)*aN; if(uMirror>.5){w.y=-w.y;n.y=-n.y;} vW=w.xyz; vN=n; vU=aU; gl_Position=uVP*w; }`;
+const FS=`#version 300 es
+precision highp float;
+in vec3 vW; in vec3 vN; in vec2 vU;
+uniform vec3 uEye,uBase,uFog; uniform sampler2D uTex,uCamo;
+uniform int uMode,uKind,uNL;
+uniform float uGran,uMetal,uRough,uCamoAmt,uCamoSc,uEmis,uMirror,uTime,uAlpha;
+uniform vec3 uLP[20],uLD[20],uLC[20]; uniform float uLCut[20];
+uniform sampler2D uNrm; uniform float uNrmAmt,uPost,uAOOn; uniform vec3 uMoon;
+uniform sampler2D uMir,uAO,uND; uniform float uPol,uPack; uniform vec2 uRes;
+uniform int uVolN; uniform vec3 uVolP[4],uVolD[4],uVolC[4]; uniform float uVolCut[4];
+uniform highp sampler2DArrayShadow uSh; uniform mat4 uLSh[20]; uniform float uShOn;
+out vec4 o;
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+vec3 skyCol(vec3 d){ vec3 md=normalize(uMoon);
+    vec3 col=mix(vec3(.012,.016,.026),vec3(.0022,.0032,.0075),clamp(d.y*1.5,0.,1.));
+    float m2=max(dot(d,md),0.);
+    col+=vec3(.88,.92,1.)*pow(m2,900.)*2.4+vec3(.5,.6,.85)*pow(m2,40.)*.24+vec3(.35,.42,.6)*pow(m2,8.)*.08;
+    return col; }
+vec3 stars(vec3 d){ vec3 col=vec3(0.); float up=smoothstep(.0,.22,d.y); if(up<=0.) return col;
+  vec2 g0=d.xz/(abs(d.y)*.85+.35); mat2 J=mat2(dFdx(g0),dFdy(g0)); float dt=determinant(J); mat2 Ji=abs(dt)>1e-14?inverse(J):mat2(0.);
+  float bd=dot(normalize(d),normalize(vec3(.62,.28,.73))), w=fb(g0*2.6+3.), mw=exp(-bd*bd*16.)*smoothstep(.25,.75,w)*(.55+.9*fb(g0*7.));
+  col+=mix(vec3(.030,.038,.070),vec3(.085,.070,.066),w)*mw*.75;
+  for(int k=0;k<3;k++){ float sc=k==0?34.:k==1?70.:130.; vec2 g=g0*sc+float(k)*17.3, c=floor(g), f=g-c-.5; float a=h2(c+float(k)*5.1);
+    float th=(k==0?.990:k==1?.986:.976)-mw*.05; if(a<th) continue; vec2 j=(vec2(h2(c+11.7),h2(c+23.1))-.5)*.6; float s=(k==0?1.25:k==1?.95:.80)*max(uRes.y/1100.,.75), q=length(Ji*((f-j)/sc)), b=h2(c+31.); float tw=.72+.28*sin(uTime*(1.+2.*b)+b*40.);
+    vec3 tint=mix(vec3(1.,.86,.72),vec3(.74,.86,1.),h2(c+47.)); col+=tint*exp(-q*q/(s*s))*(k==0?1.7:k==1?.75:.36)*(.35+.65*b*b)*tw; }
+  return col*up; }
+void main(){
+  if(uKind==3){ vec3 sd=normalize(vW-uEye), sc=skyCol(sd)+stars(sd); o=vec4(uPost>0.5?sc:pow(sc,vec3(1./2.2)),1.); return; }
+  if(uKind==2){ o=vec4(0,0,0,smoothstep(.5,.05,length(vU-.5))*uAlpha); return; }
+  if(uKind==6){ float d=length(vU-.5)*2.; float a=pow(max(1.-d,0.),2.2);
+    if(uAOOn>0.) a*=smoothstep(0.,.3,.05/max(1.-texture(uND,gl_FragCoord.xy/uRes).a,1e-4)-.05/max(1.-gl_FragCoord.z,1e-4));
+    o=vec4(uBase*a,a*uAlpha); return; }
+  if(uKind==7){ float x=(vU.x-.5)/.16; float a=exp(-x*x)*smoothstep(0.,.06,vU.y)*smoothstep(1.,.94,vU.y); o=vec4(uBase*a,a*uAlpha); return; }
+  if(uKind==4){ float d=abs(vU.x-.5)+abs(vU.y-.5); float a=smoothstep(.5,.44,d)*(1.-smoothstep(.34,.28,d)*.7); o=vec4(uBase*a,a*uAlpha); return; }
+  if(uMirror>.5&&length(vW.xz)>17.6) discard;
+  bool ff=gl_FrontFacing!=(uMirror>.5);
+  vec3 N=normalize(vN); if(!ff) N=-N;
+  vec3 V=normalize(uEye-vW);
+  if(uPack>0.){ o=vec4(N*.5+.5,gl_FragCoord.z); return; }
+  vec3 an=abs(N); vec2 pc=an.y>.6?vW.xz:(an.x>an.z?vW.zy:vW.xy);
+  if(uNrmAmt>0.){ vec3 nm=texture(uNrm,pc*1.35).rgb*2.-1.;
+    vec3 up2=an.y>.9?vec3(1.,0.,0.):vec3(0.,1.,0.); vec3 Tt=normalize(cross(up2,N)), Bt=cross(N,Tt);
+    N=normalize(Tt*nm.x+Bt*nm.y+N*nm.z); }
+  vec3 base=uBase; float rough=uRough, metal=uMetal, engr=0.;
+  if(uGran>.5){ float g=fb(pc*3.1), f=n2(pc*42.), v=smoothstep(.62,.8,fb(vec2(pc.x*.6,pc.y*2.4)+7.));
+    base=mix(uBase*.6,uBase*1.45,g)+vec3(.028)*smoothstep(.82,.94,f)+vec3(.016)*v; }
+  if(uMode>0){ vec4 t=texture(uTex,vU);
+    if(uMode==4){ o=vec4(uBase*t.rgb*(.4+uEmis),t.a*uAlpha); return; } if(uMode==1) base=t.rgb; else if(uMode==2){ base=mix(base,t.rgb,t.a); engr=t.a; } else { if(t.a<.45) discard; base=t.rgb; } }
+  if(uKind==1){ float v1=fb(pc*.42+fb(pc*.9+4.)*1.9), v2=fb(pc*1.5+fb(pc*2.3)*1.2+9.), e1=pow(1.-abs(2.*v1-1.),22.), e2=pow(1.-abs(2.*v2-1.),26.);
+    base=base*(.70+.6*fb(pc*.8))+vec3(.085,.090,.105)*e1+vec3(.060,.046,.026)*e2*.8; }
+  /* tiger stripe as a faint metallic layer: it changes how light catches, barely the colour */
+  vec3 st=vec3(1.);
+  if(uCamoAmt>0.){ vec3 c=texture(uCamo,pc*uCamoSc).rgb; float l=dot(c,vec3(.333));
+    float dk=1.-smoothstep(.1,.2,l), kh=smoothstep(.4,.55,l);
+    st=mix(vec3(1.),mix(vec3(.78,.9,.66),vec3(1.3,1.18,.95),kh)*(1.-dk*.45),uCamoAmt);
+    rough=mix(rough,rough*(.5+dk*1.1),uCamoAmt);
+    base=mix(base,base*(.92+.2*c/max(l,.04)*.333),uCamoAmt*.3); }
+  vec3 F0=mix(vec3(.045),base,metal);
+  vec3 env=skyCol(reflect(-V,N));
+  vec3 col=base*vec3(.05,.055,.065)*(1.-metal*.5);
+  col+=env*(F0*.55+.05)*(1.-metal*.5)+base*(1.-metal)*env*.25;
+  col+=F0*st*vec3(.10,.105,.12)*(.35+pow(1.-max(dot(N,V),0.),2.));
+  float NoV=max(dot(N,V),0.);
+  for(int i=0;i<20;i++){ if(i>=uNL) break;
+    vec3 L=uLP[i]-vW; float d=length(L); L/=d;
+    float sp=smoothstep(uLCut[i],uLCut[i]+.08,dot(-L,uLD[i]));
+    if(sp<=0.) continue;
+    float att=1./(1.+d*d*.09), dif=max(dot(N,L),0.);
+    vec3 Hh=normalize(L+V);
+    float shd=1.;
+    if(uShOn>0.&&uMirror<.5&&sp*dif>.001){ vec4 lp=uLSh[i]*vec4(vW,1.);
+      if(lp.w>0.){ vec3 lps=lp.xyz/lp.w;
+        if(abs(lps.x)<1.&&abs(lps.y)<1.&&lps.z>0.){ vec2 suv=lps.xy*.5+.5; float acc=0.;
+          for(int o2=0;o2<4;o2++){ float ox=(o2%2==1)?1.:-1., oy=(o2>1)?1.:-1.;
+            acc+=texture(uSh,vec4(suv+vec2(ox*.9+oy*.35,oy*.9-ox*.35)*1.9/1024.,float(i),lps.z*.5+.5-.0007)); }
+          shd=acc/4.; } } }
+    float al=max(rough,.05), a2=al*al, kg=al*.5;
+    float NoH=max(dot(N,Hh),0.),VoH=max(dot(V,Hh),0.);
+    float ggx=a2/(3.14159*pow(NoH*NoH*(a2-1.)+1.,2.));
+    float gv=.25/((NoV*(1.-kg)+kg)*(dif*(1.-kg)+kg));
+    vec3 F=F0+(1.-F0)*pow(1.-VoH,5.);
+    float spec=ggx*gv;
+    col+=(base*dif*(1.-metal)+F*st*spec*dif)*uLC[i]*att*sp*shd; }
+  { vec3 Md=normalize(uMoon); vec3 Up=abs(Md.y)>.8?vec3(1.,0.,0.):vec3(0.,1.,0.);
+    for(int i=0;i<3;i++){ vec3 Di=normalize(Md+cross(Md,Up)*.10*float(i-1));
+      col+=vec3(.55,.62,.85)*(pow(max(dot(V,-Di),0.),140.)*.5+pow(max(dot(V,-Di),0.),36.)*.15)*.55; } }
+  if(uVolN>0&&uMirror<.5){ vec3 rd=normalize(vW-uEye); float len=length(vW-uEye);
+    for(int i=0;i<uVolN;i++){ float fog=0.;
+      for(int s=0;s<10;s++){ vec3 p=uEye+rd*((float(s)+h2(gl_FragCoord.xy+float(i)*7.))/10.*len);
+        vec3 toL=p-uVolP[i]; float dl=length(toL); toL/=dl;
+        float cone=smoothstep(uVolCut[i],uVolCut[i]+.12,dot(-toL,uVolD[i]));
+        float att=1./(1.+dl*dl*.12);
+        float ph=n2(vec2((p.x+p.z)*.35+uTime*.12,p.y*.35))*n2(vec2((p.x-p.z)*.5-uTime*.09,p.y*.5));
+        fog+=cone*att*(.5+ph)*.0012; }
+      col+=uVolC[i]*fog; } }
+  col+=base*uEmis+base*engr*.06;
+  if(uAOOn>0.) col*=mix(1.,texture(uAO,gl_FragCoord.xy/uRes).r,.8);
+  col=mix(col,uFog,1.-exp(-length(uEye-vW)*.03));
+  if(uMirror<.5){ vec3 mv=vW-uEye; float hy=.20, ya=uEye.y/hy, yb=max(vW.y,0.)/hy, dy=yb-ya; float od=length(mv)*(abs(dy)<1e-3?exp(-ya):(exp(-ya)-exp(-yb))/dy);
+    float mn=n2(vW.xz*.55+vec2(uTime*.07,-uTime*.04))*.65+n2(vW.xz*1.7-vec2(uTime*.10,0.))*.35; col=mix(col,vec3(.050,.062,.088),1.-exp(-od*.17*smoothstep(.15,.85,mn))); }
+  float a=uAlpha;
+  if(uKind==1){ float fr=pow(1.-max(dot(N,V),0.),4.); a=1.-(.25+.55*fr); if(uPol>0.){ vec2 mu=gl_FragCoord.xy/uRes+N.xz*.018, ra=vec2(1.,uRes.x/uRes.y)*(.0010+.0030*fb(pc*1.7)); vec3 mr=texture(uMir,mu).rgb*.28;
+    mr+=(texture(uMir,mu+ra*vec2(1.,.4)).rgb+texture(uMir,mu+ra*vec2(-.4,1.)).rgb+texture(uMir,mu+ra*vec2(-1.,-.4)).rgb+texture(uMir,mu+ra*vec2(.4,-1.)).rgb)*.18; col=mix(mr/1.12,col,a); a=1.; } }
+  if(uKind==5){ float fr=pow(1.-max(dot(N,V),0.),3.); a=.08+.55*fr; col+=vec3(.03,.035,.04)*fr*1.6; }
+  if(uMirror>.5) col*=.85;
+  o=vec4(uPost>0.5?col*1.12:pow(aces(col*1.12),vec3(1./2.2)),a);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
+const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+gl.useProgram(pr);
+const U={}; for(const n of['uVP','uM','uMirror','uEye','uBase','uFog','uTex','uCamo','uNrm','uNrmAmt','uPost','uMoon','uSh','uLSh','uShOn','uMir','uAO','uND','uPol','uPack','uRes','uAOOn','uVolN','uMode','uKind','uNL','uGran','uMetal','uRough','uCamoAmt','uCamoSc','uEmis','uTime','uAlpha','uLP','uLD','uLC','uLCut']) U[n]=gl.getUniformLocation(pr,n);
+gl.uniform1i(U.uNrm,2); gl.uniform1i(U.uSh,3); gl.uniform1i(U.uMir,23); gl.uniform1i(U.uAO,24); gl.uniform1i(U.uND,25); gl.uniform3f(U.uMoon,.42,.62,-.55);
+/* --- v9 HDR pipeline: scene → RGBA16F → bloom → highlight-preserving tonemap + dither --- */
+const fExt=gl.getExtension('EXT_color_buffer_float');
+let fboHdr=null,fboA=null,fboB=null,fboMir=null,fboND=null,fboAO=null,postPr=null,thrPr=null,blurPr=null,quadVao=null,volN=0,volOn=true,ms=null;
+const QUAD_VS=`#version 300 es\nlayout(location=0) in vec2 aP; out vec2 vU;\nvoid main(){ vU=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }`;
+const TH_FS=`#version 300 es\nprecision highp float; in vec2 vU; out vec4 o; uniform sampler2D uHdr;\nvoid main(){ vec3 c=texture(uHdr,vU).rgb; o=vec4(max(c-1.,0.),1.); }`;
+const BL_FS=`#version 300 es\nprecision highp float; in vec2 vU; out vec4 o; uniform sampler2D uT; uniform vec2 uDir;\nvoid main(){ vec3 c=texture(uT,vU).rgb*.22;\n  c+=texture(uT,vU+uDir).rgb*.16; c+=texture(uT,vU-uDir).rgb*.16;\n  c+=texture(uT,vU+uDir*2.).rgb*.12; c+=texture(uT,vU-uDir*2.).rgb*.12;\n  c+=texture(uT,vU+uDir*3.).rgb*.06; c+=texture(uT,vU-uDir*3.).rgb*.06;\n  o=vec4(c,1.); }`;
+const POST_FS=`#version 300 es\nprecision highp float; in vec2 vU; out vec4 o;\nuniform sampler2D uHdr,uBloom; uniform float uHead,uOut;\nfloat h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){ vec3 c=texture(uHdr,vU).rgb+texture(uBloom,vU).rgb*.16; { vec2 q=vU-.5; c*=1.-.42*smoothstep(.12,.62,dot(q,q)*1.5); float l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.10),0.); }\n  float p=max(c.r,max(c.g,c.b)), k=.75, h=uHead-k;\n  if(p>k) c*=(k+h*(1.-exp(-(p-k)/h)))/p;\n  c/=uOut; c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c)); c+=(h2(gl_FragCoord.xy)-.5)/255.;\n  o=vec4(clamp(c,0.,1.),1.); }`;
+const AO_FS=`#version 300 es\nprecision highp float; in vec2 vU; out vec4 o;\nuniform sampler2D uND; uniform vec2 uRes; uniform float uRad;\nfloat h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nvoid main(){ vec4 nd=texture(uND,vU); vec3 N=nd.rgb*2.-1.; float z=nd.a;\n  vec2 px=1./uRes; float ao=0.;\n  for(int i=0;i<12;i++){ float a=float(i)*2.39996+h2(vU*17.3)*6.2831; float r=(.2+.8*float(i)/11.)*uRad;\n    vec4 np=texture(uND,vU+vec2(cos(a),sin(a))*r*px); vec3 n2v=np.rgb*2.-1.;\n    float ang=1.-acos(clamp(dot(N,n2v),-1.,1.))/1.5708;\n    ao+=max(0.,ang)*smoothstep(0.,.1,abs(z-np.a)); }\n  o=vec4(vec3(1.-clamp(ao/12.*1.8,0.,1.)),1.); }`;
+let aoPr=null;
+const depPr=mkPr(`#version 300 es
+layout(location=0) in vec3 aP; uniform mat4 uVP,uM; uniform float uMirror; invariant gl_Position;
+void main(){ vec4 w=uM*vec4(aP,1.); if(uMirror>.5) w.y=-w.y; gl_Position=uVP*w; }`,`#version 300 es
+precision mediump float; void main(){}`), depU={vp:gl.getUniformLocation(depPr,'uVP'),m:gl.getUniformLocation(depPr,'uM'),mi:gl.getUniformLocation(depPr,'uMirror')};
+gl.useProgram(pr);
+function prepass(mirror){ gl.useProgram(depPr); gl.uniformMatrix4fv(depU.vp,false,VP); gl.uniform1f(depU.mi,mirror?1:0); gl.colorMask(false,false,false,false); gl.disable(gl.BLEND); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
+  for(const o of objs){ const k=o.mat; if(k.sky||o.sky||k.kind||k.mode===3||(mirror&&!o.reflect)) continue; gl.uniformMatrix4fv(depU.m,false,o.M); gl.bindVertexArray(o.m.v); gl.drawElements(gl.TRIANGLES,o.m.n,gl.UNSIGNED_INT,0); }
+  gl.colorMask(true,true,true,true); gl.useProgram(pr); }
+if(fExt){
+  thrPr=mkPr(QUAD_VS,TH_FS); blurPr=mkPr(QUAD_VS,BL_FS); postPr=mkPr(QUAD_VS,POST_FS); aoPr=mkPr(QUAD_VS,AO_FS);
+  quadVao=gl.createVertexArray(); const qb=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,qb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.bindVertexArray(quadVao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0); gl.bindVertexArray(null);
+}
+function mkPr(vs,fs){ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(p)); return p; }
+function mkFbo(w,h,depth){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA16F,w,h);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  let d=null; if(depth){ d=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,d); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null); return {f,t,d,w,h}; }
+function ensureFbos(){ if(fboHdr&&fboHdr.w===W&&fboHdr.h===H) return; if(!fExt) return;
+  if(fboHdr){ [fboHdr,fboA,fboB,fboMir,fboND,fboAO].forEach(o=>{ gl.deleteFramebuffer(o.f); gl.deleteTexture(o.t); if(o.d) gl.deleteRenderbuffer(o.d); }); }
+  if(ms){ gl.deleteFramebuffer(ms.f); gl.deleteRenderbuffer(ms.c); gl.deleteRenderbuffer(ms.d); ms=null; }
+  { const n=Math.min(4,(gl.getInternalformatParameter(gl.RENDERBUFFER,gl.RGBA16F,gl.SAMPLES)||[0])[0]||0);
+    if(n>1){ const f=gl.createFramebuffer(), c=gl.createRenderbuffer(), d=gl.createRenderbuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+      gl.bindRenderbuffer(gl.RENDERBUFFER,c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.RGBA16F,W,H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,c);
+      gl.bindRenderbuffer(gl.RENDERBUFFER,d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.DEPTH_COMPONENT24,W,H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE) ms={f,c,d,n}; else { gl.deleteFramebuffer(f); gl.deleteRenderbuffer(c); gl.deleteRenderbuffer(d); } } }
+  fboHdr=mkFbo(W,H,!ms); fboA=mkFbo(Math.max(8,W>>2),Math.max(8,H>>2)); fboB=mkFbo(Math.max(8,W>>2),Math.max(8,H>>2));
+  fboMir=mkFbo(Math.max(8,W>>1),Math.max(8,H>>1),true); fboND=mkFbo(Math.max(8,W>>2),Math.max(8,H>>2),true); fboAO=mkFbo(Math.max(8,W>>2),Math.max(8,H>>2));
+  [fboMir,fboND,fboAO].forEach(o=>{ gl.bindTexture(gl.TEXTURE_2D,o.t); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); }); }
+/* v10: real shadow maps — bake each light's depth once (scene is static), 4-tap PCF in-shader */
+function bakeShadows(){
+  const t=1024; const shArr=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY,shArr);
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.DEPTH_COMPONENT24,t,t,20);
+  for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D_ARRAY,p,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+  for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D_ARRAY,p,gl.CLAMP_TO_EDGE);
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY,null);
+  for(let i=0;i<20;i++){
+    const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+    gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,shArr,0,i);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    if(i<lights.length){
+      const L=lights[i], fov=Math.min(1.6,2*Math.acos(Math.min(1,L.cut)));
+      const vp=mul(persp(fov,1,.4,40),lookDir(L.p,L.d));
+      gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.viewport(0,0,t,t);
+      gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.colorMask(false,false,false,false);
+      gl.uniformMatrix4fv(U.uVP,false,vp); gl.uniform1f(U.uMirror,0);
+      for(const o of objs) if(!o.mat.sky&&(o.mat.kind||0)<2) draw(o,o.M);
+      gl.colorMask(true,true,true,true); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    }
+  }
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D_ARRAY,shArr);
+  gl.activeTexture(gl.TEXTURE0);
+  const m4=new Float32Array(20*16);
+  lights.forEach((L,i)=>{ const fov=Math.min(1.6,2*Math.acos(Math.min(1,L.cut)));
+    m4.set(mul(persp(fov,1,.4,40),lookDir(L.p,L.d)),i*16); });
+  gl.uniformMatrix4fv(U.uLSh,false,m4);
+  gl.uniform1f(U.uShOn,1);
+  gl.viewport(0,0,W,H); gl.useProgram(pr);
+  const volL=lights.filter(L=>L.vol).slice(0,4);
+  volN=volL.length; gl.uniform1i(U.uVolN,volN);
+  volL.forEach((L,i)=>{ gl.uniform3fv(gl.getUniformLocation(pr,'uVolP['+i+']'),L.p);
+    gl.uniform3fv(gl.getUniformLocation(pr,'uVolD['+i+']'),L.d);
+    gl.uniform3fv(gl.getUniformLocation(pr,'uVolC['+i+']'),L.c);
+    gl.uniform1f(gl.getUniformLocation(pr,'uVolCut['+i+']'),L.cut); });
+  gl.uniform1i(U.uND,25);
+}
+/* v10: WebGPU presentation — extended-range P3 on HDR displays, standard otherwise */
+let wgpu=null; const HDR_MAX=4; /* brightest highlight, as a multiple of normal white */
+(async()=>{
+  const force=new URLSearchParams(location.search).get('hdr'), hdrQ=matchMedia('(dynamic-range: high)');
+  if(force==='0'||!navigator.gpu||!fExt||(force!=='1'&&!hdrQ.matches)) return;
+  const cv2=$('#gl2'); let dev=null;
+  const off=e=>{ wgpu=null; cv2.style.display='none'; if(e) console.info('HDR off, standard range in use:',e.message||e); };
+  try{
+    const ad=await navigator.gpu.requestAdapter({powerPreference:'high-performance'}); if(!ad) return;
+    dev=await ad.requestDevice(); dev.lost.then(i=>off(i));
+    const gctx=cv2.getContext('webgpu'), fmt='rgba16float';
+    dev.pushErrorScope('validation');
+    gctx.configure({device:dev,format:fmt,colorSpace:'srgb',toneMapping:{mode:'extended'},alphaMode:'opaque'});
+    const mod=dev.createShaderModule({code:`
+@group(0) @binding(0) var t: texture_2d<f32>;
+@vertex fn vs(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  var p = array<vec2f,3>(vec2f(-1.0,-1.0), vec2f(3.0,-1.0), vec2f(-1.0,3.0));
+  return vec4f(p[i], 0.0, 1.0);
+}
+@fragment fn fs(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+  let e = textureLoad(t, vec2i(pos.xy), 0).rgb;
+  let c = select(pow((e+0.055)/1.055, vec3f(2.4)), e/12.92, e <= vec3f(0.04045)) * ${HDR_MAX.toFixed(1)};
+  return vec4f(select(1.055*pow(c, vec3f(1.0/2.4))-0.055, c*12.92, c <= vec3f(0.0031308)), 1.0);
+}`});
+    const pipe=dev.createRenderPipeline({layout:'auto',vertex:{module:mod,entryPoint:'vs'},fragment:{module:mod,entryPoint:'fs',targets:[{format:fmt}]},primitive:{topology:'triangle-list'}});
+    const bad=await dev.popErrorScope(); if(bad) return off(bad);
+    let src=null, bg=null;
+    const present=()=>{
+      if(!src||src.width!==W||src.height!==H){ if(src) src.destroy(); cv2.width=W; cv2.height=H;
+        src=dev.createTexture({size:[W,H],format:'rgba8unorm',usage:GPUTextureUsage.COPY_DST|GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT});
+        bg=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:src.createView()}]}); }
+      dev.queue.copyExternalImageToTexture({source:cv},{texture:src},[W,H]);
+      const enc=dev.createCommandEncoder(), ps=enc.beginRenderPass({colorAttachments:[{view:gctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,1]}]});
+      ps.setPipeline(pipe); ps.setBindGroup(0,bg); ps.draw(3); ps.end(); dev.queue.submit([enc.finish()]);
+      if(cv2.style.display!=='block') cv2.style.display='block'; };
+    dev.onuncapturederror=ev=>{ console.error('HDR:',ev.error.message); off(ev.error); };
+    wgpu={present,off}; if(scale>1.25){ scale=1.25; resize(); }
+    if(force!=='1') hdrQ.addEventListener('change',()=>{ if(hdrQ.matches) wgpu={present,off}; else off(); });
+  }catch(e){ off(e); }
+})();
+gl.uniform1i(U.uTex,0); gl.uniform1i(U.uCamo,1); gl.uniform3f(U.uFog,.008,.01,.012);
+const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+
+/* --- geometry --- */
+function mesh(A,I){ const v=gl.createVertexArray(); gl.bindVertexArray(v);
+  const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(A),gl.STATIC_DRAW);
+  for(const [l,n,o] of [[0,3,0],[1,3,12],[2,2,24]]){ gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o); }
+  const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);
+  gl.bindVertexArray(null); return {v,n:I.length}; }
+function quad(A,I,o,ax,ay,n,w,h){ const b=A.length/8;
+  for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){ const s=(u-.5)*w,t=(v-.5)*h; A.push(o[0]+ax[0]*s+ay[0]*t,o[1]+ax[1]*s+ay[1]*t,o[2]+ax[2]*s+ay[2]*t,...n,u,v); }
+  I.push(b,b+1,b+2,b,b+2,b+3); }
+const cache={};
+function box(w,h,d){ const k='b'+w+','+h+','+d; if(cache[k]) return cache[k]; const A=[],I=[];
+  quad(A,I,[0,0,d/2],[1,0,0],[0,1,0],[0,0,1],w,h); quad(A,I,[0,0,-d/2],[-1,0,0],[0,1,0],[0,0,-1],w,h);
+  quad(A,I,[w/2,0,0],[0,0,-1],[0,1,0],[1,0,0],d,h); quad(A,I,[-w/2,0,0],[0,0,1],[0,1,0],[-1,0,0],d,h);
+  quad(A,I,[0,h/2,0],[1,0,0],[0,0,-1],[0,1,0],w,d); quad(A,I,[0,-h/2,0],[1,0,0],[0,0,1],[0,-1,0],w,d);
+  return cache[k]=mesh(A,I); }
+function plane(w,h){ const k='p'+w+','+h; if(cache[k]) return cache[k]; const A=[],I=[]; quad(A,I,[0,0,0],[1,0,0],[0,1,0],[0,0,1],w,h); return cache[k]=mesh(A,I); }
+function disc(r,seg=96){ const A=[0,0,0,0,1,0,.5,.5],I=[];
+  for(let i=0;i<=seg;i++){ const a=i/seg*Math.PI*2, x=Math.cos(a)*r, z=Math.sin(a)*r; A.push(x,0,z,0,1,0,x/(2*r)+.5,.5-z/(2*r)); if(i) I.push(0,i+1,i); }
+  return mesh(A,I); }
+function cyl(r,h,seg=72){ const A=[],I=[];
+  for(let i=0;i<=seg;i++){ const a=i/seg*Math.PI*2,c=Math.cos(a),s=Math.sin(a); A.push(c*r,-h/2,s*r,c,0,s,i/seg,0, c*r,h/2,s*r,c,0,s,i/seg,1); if(i){ const b=(i-1)*2; I.push(b,b+1,b+3,b,b+3,b+2); } }
+  return mesh(A,I); }
+function sphere(r){ const A=[],I=[],S=24,R=48;
+  for(let i=0;i<=S;i++)for(let j=0;j<=R;j++){ const t=i/S*Math.PI,p=j/R*Math.PI*2; const x=Math.sin(t)*Math.cos(p),y=Math.cos(t),z=Math.sin(t)*Math.sin(p); A.push(x*r,y*r,z*r,-x,-y,-z,j/R,i/S); if(i<S&&j<R){ const a=i*(R+1)+j,b=a+R+1; I.push(a,b,a+1,b,b+1,a+1); } }
+  return mesh(A,I); }
+
+/* --- matrices (column-major) --- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;};
+const T=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
+const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);};
+const RX=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);};
+const frame=(x,z,ry)=>mul(T(x,0,z),RY(ry));
+const at=(F,x,y,z,rx=0)=>mul(mul(F,T(x,y,z)),RX(rx));
+const wp=(M,x,y,z)=>[M[0]*x+M[4]*y+M[8]*z+M[12],M[1]*x+M[5]*y+M[9]*z+M[13],M[2]*x+M[6]*y+M[10]*z+M[14]];
+function persp(f,a,n,fa){const t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0]);}
+function lookDir(e,f){ const up=Math.abs(f[1])>.999?[0,0,1]:[0,1,0]; const z=[-f[0],-f[1],-f[2]];
+  let x=[up[1]*z[2]-up[2]*z[1],up[2]*z[0]-up[0]*z[2],up[0]*z[1]-up[1]*z[0]]; const l=Math.hypot(...x); x=x.map(v=>v/l);
+  const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  const d=(a)=>a[0]*e[0]+a[1]*e[1]+a[2]*e[2];
+  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-d(x),-d(y),-d(z),1]); }
+
+/* --- textures --- */
+function tex(src,{nearest=false,wrap=gl.CLAMP_TO_EDGE}={}){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);
+  if(nearest){ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST); }
+  else { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    if(aniso) gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+  return t; }
+const imgs={};
+const want=['hero-hd.jpg','journey-map-hd.jpg','tiger-stripe.jpg','loc-ninh-camp-1967.jpg','donate-qr.png','jim-grimshaw-memoir.jpg','granite-normal.png',...DATA.persons.map(p=>p.thumb),...DATA.gal.map(g=>g.img),...DATA.ins.map(g=>g.img)];
+let loaded=0;
+const loadImg=n=>new Promise(res=>{ const im=new Image(); im.decoding='async'; im.onload=()=>{imgs[n]=im;tick();res();}; im.onerror=()=>{tick();res();}; im.src='images/'+n; });
+function tick(){ loaded++; $('#lb').style.width=(loaded/want.length*100)+'%'; $('#lt').textContent=`Preparing the memorial… ${loaded} of ${want.length}`; }
+const fonts=Promise.race([Promise.all(['400 80px Marcellus','400 40px Spectral','italic 400 40px Spectral'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);
+Promise.all([...want.map(loadImg),fonts]).then(build).then(()=>{ try{ bakeShadows(); }catch(e){ console.warn('shadows:',e); } }).catch(err=>{ console.error(err); $('#lt').textContent='The 3D memorial could not load; the Mission list still opens every exhibit.'; startBtn.disabled=false; });
+
+/* canvas helpers for engraved and composed surfaces */
+function canvasTex(w,h,draw,opts){ const c=document.createElement('canvas'); c.width=w*2; c.height=h*2; const x=c.getContext('2d'); x.scale(2,2); draw(x,w,h);
+  const c2=document.createElement('canvas'); c2.width=w; c2.height=h; const x2=c2.getContext('2d'); x2.imageSmoothingQuality='high'; x2.drawImage(c,0,0,w,h); return tex(c2,opts); }
+function wrapText(x,t,cx,y,maxW,lh,align='left'){ x.textAlign=align; const words=t.split(' '); let line='';
+  for(const w of words){ const s=line?line+' '+w:w; if(x.measureText(s).width>maxW&&line){ x.fillText(line,cx,y); y+=lh; line=w; } else line=s; }
+  if(line){ x.fillText(line,cx,y); y+=lh; } return y; }
+function cover(x,im,dx,dy,dw,dh){ if(!im) return; const s=Math.max(dw/im.width,dh/im.height), sw=dw/s, sh=dh/s; x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,dx,dy,dw,dh); }
+
+/* --- scene --- */
+const objs=[], markers=[], colliders=[], segs=[];
+const MAT={
+  granite:{base:[.034,.036,.039],gran:1,rough:.2,nrm:.4,metal:0},
+  polish:{base:[.028,.03,.034],gran:1,rough:.06,nrm:.55,metal:.08,pol:1},
+  bronze:{base:[.42,.30,.16],gran:0,rough:.32,metal:1,camo:.3,camoSc:.22},
+  steel:{base:[.42,.44,.45],gran:0,rough:.28,metal:1,camo:.5,camoSc:.3},
+  photo:{base:[1,1,1],mode:1,rough:.6,emis:.1},
+  cutout:{base:[1,1,1],mode:3,rough:.5,emis:.22},
+};
+const GOLD={base:[1,.74,.34],gran:0,rough:.17,metal:1,camo:.1,camoSc:.3,emis:.04};
+const glows=[], motes=[];
+function add(m,M,mat,o={}){ const ob={m,M,mat:{...mat,...o},reflect:o.reflect!==false}; objs.push(ob); return ob; }
+const lights=[];
+function spot(x,y,z,tx,ty,tz,int,cut=.82,col=[1,.88,.72],vol=false){ const d=[tx-x,ty-y,tz-z],l=Math.hypot(...d); lights.push({p:[x,y,z],d:d.map(v=>v/l),c:col.map(v=>v*int*.62),cut,vol}); }
+function blob(x,z,w,d,ry=0,a=.55){ add(plane(w,d),mul(mul(T(x,.006,z),RY(ry)),RX(-Math.PI/2)),{kind:2,alpha:a},{reflect:false}); }
+function marker(e){ markers.push({e,y:3.7}); }
+
+async function loadGLB(url){
+  const rs=await fetch(url); if(!rs.ok) throw new Error('HTTP '+rs.status);
+  const buf=new Uint8Array(await rs.arrayBuffer());
+  const dv=new DataView(buf.buffer,0,buf.byteLength);
+  if(dv.getUint32(0,true)!==0x46546C67) throw new Error('not glb');
+  let p=12; const chunks=[];
+  while(p<buf.length){ const len=dv.getUint32(p,true), type=dv.getUint32(p+4,true);
+    chunks.push({type,data:buf.subarray(p+8,p+8+len)}); p+=8+len; }
+  const json=JSON.parse(new TextDecoder().decode(chunks.find(c=>c.type===0x4E4F534A).data));
+  const bin=chunks.find(c=>c.type===0x004E4942).data;
+  const acc=i=>{ const a=json.accessors[i], bv=json.bufferViews[a.bufferView];
+    const C={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType], n=a.count*{SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+    const s=(bv.byteOffset||0)+(a.byteOffset||0); return {b:new C(bin.slice(s,s+n*C.BYTES_PER_ELEMENT).buffer)}; };
+  const mkMesh=(pos,nrm,uv,idx)=>{
+    const v=gl.createVertexArray(); gl.bindVertexArray(v);
+    let b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,pos.b,gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+    b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,nrm?nrm.b:new Float32Array(pos.b.length),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
+    b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,uv?uv.b:new Float32Array(pos.b.length*2/3),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2,2,gl.FLOAT,false,0,0);
+    const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(idx.b),gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    return {v,n:idx.b.length}; };
+  const meshes=[];
+  const nodeM=n=>{ if(n.matrix) return new Float32Array(n.matrix); const [x,y,z,w]=n.rotation||[0,0,0,1], [sx,sy,sz]=n.scale||[1,1,1], [tx,ty,tz]=n.translation||[0,0,0];
+    return new Float32Array([(1-2*(y*y+z*z))*sx,2*(x*y+z*w)*sx,2*(x*z-y*w)*sx,0, 2*(x*y-z*w)*sy,(1-2*(x*x+z*z))*sy,2*(y*z+x*w)*sy,0, 2*(x*z+y*w)*sz,2*(y*z-x*w)*sz,(1-2*(x*x+y*y))*sz,0, tx,ty,tz,1]); };
+  for(const nd of json.nodes) if(nd.mesh!==undefined) for(const pr of json.meshes[nd.mesh].primitives){
+    const pos=acc(pr.attributes.POSITION);
+    meshes.push({mesh:mkMesh(pos,pr.attributes.NORMAL?acc(pr.attributes.NORMAL):null,pr.attributes.TEXCOORD_0?acc(pr.attributes.TEXCOORD_0):null,acc(pr.indices)),M:nodeM(nd),name:(json.materials[pr.material]||{}).name||''});
+  }
+  return meshes; }
+async function build(){ let steleGLB=null; try{ steleGLB=await loadGLB('models/stele.glb'); }catch(e){ console.warn('stele glb:',e); }
+  const camo=tex(imgs['tiger-stripe.jpg'],{wrap:gl.MIRRORED_REPEAT}); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,camo); gl.activeTexture(gl.TEXTURE0);
+  const nrm=tex(imgs['granite-normal.png'],{wrap:gl.MIRRORED_REPEAT}); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D,nrm); gl.activeTexture(gl.TEXTURE0);
+  const ivory='#e9e6dc', green='#8cc39d', gold='#d8b878', grey='#aeb6b2';
+  /* floor, sky, centre medallion, pillars */
+  add(disc(18),T(0,0,0),{...MAT.polish,kind:1},{reflect:false});
+  add(sphere(90),T(0,0,0),{kind:3},{reflect:false,sky:true});
+  add(disc(2.6),T(0,.004,0),{...MAT.bronze,base:[.24,.18,.11],rough:.4,camo:.16},{reflect:false});
+  const ring=canvasTex(2048,2048,(x,w)=>{ x.translate(w/2,w/2); x.strokeStyle=gold; x.lineWidth=6; for(const r of[980,860,700]){ x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.stroke(); }
+    x.fillStyle=ivory; x.font='400 86px Marcellus'; const s='DE OPPRESSO LIBER · VIETNAM HONOR FLIGHT · DE OPPRESSO LIBER · VIETNAM HONOR FLIGHT · '; const step=Math.PI*2/s.length;
+    for(let i=0;i<s.length;i++){ x.save(); x.rotate(i*step); x.fillText(s[i],0,-890); x.restore(); }
+    for(let i=0;i<72;i++){ x.save(); x.rotate(i*Math.PI/36); x.fillRect(-2,-700,4,i%6?28:60); x.restore(); } });
+  add(disc(2.45),T(0,.006,0),{...MAT.bronze,base:[.24,.18,.11],rough:.4,mode:2,tex:ring,camo:.14},{reflect:false});
+  for(let i=0;i<12;i++){ const [x,z]=P(i*30+15,15.6); add(cyl(.5,7),T(x,3.5,z),MAT.granite); add(cyl(.54,.22),T(x,.3,z),MAT.bronze); add(cyl(.54,.22),T(x,6.7,z),MAT.bronze); colliders.push([x,z,.8]); blob(x,z,2.2,2.2,0,.5); }
+  /* inlaid paths from the medallion to each exhibit */
+  for(const e of EX){ const ang=Math.atan2(e.vx,e.vz), L=Math.hypot(e.vx,e.vz)-2.6; const mx=e.vx*(2.6+L/2)/(L+2.6), mz=e.vz*(2.6+L/2)/(L+2.6); add(box(e.id==='donate'?.12:.07,.006,L),mul(T(mx,.004,mz),RY(ang)),e.id==='donate'?{...GOLD,emis:.35,camo:0}:{...MAT.bronze,camo:.25},{reflect:false}); }
+
+  /* the memorial V wall */
+  const m=EX[0], vtx=[0,-12.6], phi=18*D2R, Lw=6.6;
+  for(const side of[-1,1]){ const dx=side*Math.cos(phi), dz=Math.sin(phi), cx=vtx[0]+dx*Lw/2, cz=vtx[1]+dz*Lw/2, ry=-side*phi;
+    const F=frame(cx,cz,ry); add(box(Lw,3.5,.4),at(F,0,1.75,0),MAT.polish); add(box(Lw+.06,.1,.46),at(F,0,3.52,0),MAT.bronze); blob(cx,cz,Lw+1,1.8,ry);
+    segs.push([vtx[0],vtx[1],vtx[0]+dx*Lw,vtx[1]+dz*Lw]);
+    if(side<0){ const t=canvasTex(2048,1080,(x,w,h)=>{ let y=110; x.fillStyle=green; x.font='400 46px Spectral'; x.fillText(DATA.label,90,y); y+=170;
+        x.fillStyle=ivory; x.font='400 150px Marcellus'; x.fillText('Vietnam Honor Flight',84,y); y+=90; x.fillStyle=gold; x.font='italic 400 58px Spectral'; x.fillText(DATA.motto,90,y); y+=110;
+        x.fillStyle=ivory; x.font='400 64px Marcellus'; for(const l of DATA.tag){ x.fillText(l,90,y); y+=78; } y+=30;
+        x.fillStyle=grey; x.font='400 42px Spectral'; y=wrapText(x,DATA.para,90,y,1820,58); y+=40; x.fillStyle=ivory; x.font='400 72px Marcellus'; x.fillText(DATA.goal,90,y); });
+      add(plane(6.2,3.27),at(F,0,1.8,.202),{...MAT.polish,mode:2,tex:t}); }
+    else { add(box(6.16,2.68,.05),at(F,0,1.85,.21),{base:[.01,.01,.01],rough:.4}); add(plane(6.0,2.56),at(F,0,1.85,.24),{...MAT.photo,tex:tex(imgs['hero-hd.jpg'])}); }
+  }
+  spot(-4,6.4,-6.5,-3,1.8,-11.4,22,.86); spot(4,6.4,-6.5,3,1.8,-11.4,16,.86);
+  marker(m); m.fx=0; m.fz=-11;
+
+  /* the three veterans' stelae */
+  for(const id of['sam','dovan','jim']){ const e=EX.find(x=>x.id===id), p=per[id], F=frame(e.x,e.z,faceC(e.x,e.z));
+    add(box(1.9,.22,.8),at(F,0,.11,0),MAT.granite); add(box(1.55,2.9,.4),at(F,0,1.67,0),MAT.polish); add(box(1.6,.08,.46),at(F,0,3.16,0),MAT.bronze);
+    const t=canvasTex(1024,1970,(x,w)=>{ const r=330, cx=w/2, cy=430; x.save(); x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.clip(); x.fillStyle='#253f35'; x.fillRect(cx-r,cy-r,2*r,2*r);
+        if(id==='jim'){ const im=imgs[p.thumb]; const s=2*r/im.height; x.drawImage(im,cx-im.width*s/2,cy-r,im.width*s,2*r); } else cover(x,imgs[p.thumb],cx-r,cy-r,2*r,2*r); x.restore();
+        x.strokeStyle=gold; x.lineWidth=14; x.beginPath(); x.arc(cx,cy,r+18,0,Math.PI*2); x.stroke();
+        x.fillStyle=ivory; x.font='400 118px Marcellus'; x.textAlign='center'; x.fillText(p.name,cx,960); x.fillStyle=grey; x.font='400 54px Spectral'; let y=wrapText(x,p.tag,cx,1060,860,70,'center');
+        x.fillStyle=gold; x.fillRect(cx-90,y+30,180,4); });
+    add(plane(1.36,2.62),at(F,0,1.67,.202),{...MAT.polish,mode:2,tex:t}); blob(e.x,e.z,2.6,1.8,faceC(e.x,e.z));
+    colliders.push([e.x,e.z,1.15]); const [lx,lz]=P(e.th,e.r-3); spot(lx,6.2,lz,e.x,1.8,e.z,14,.9); marker(e); }
+
+  /* journey: map table, Lộc Ninh panel, the Kennedy banner */
+  { const e=EX.find(x=>x.id==='journey'), F=frame(e.x,e.z,faceC(e.x,e.z));
+    add(box(2.7,.95,1.5),at(F,0,.475,0),MAT.granite); const lid=at(F,0,1.12,0,.42); add(box(2.6,.06,1.5),lid,MAT.bronze); add(plane(2.4,1.4),mul(lid,mul(T(0,.033,0),RX(-Math.PI/2))),{...MAT.photo,tex:tex((()=>{ const im=imgs['journey-map-hd.jpg'], c=document.createElement('canvas'); c.width=im.naturalWidth, c.height=im.naturalHeight; const x=c.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation='multiply'; x.fillStyle='#6d7280'; x.fillRect(0,0,c.width,c.height); return c; })())});
+    add(box(2.5,3.1,.25),at(F,-.6,1.55,-1.6),MAT.polish); add(box(2.06,1.62,.04),at(F,-.6,1.95,-1.46),{base:[.02,.02,.02],rough:.4}); add(plane(1.96,1.54),at(F,-.6,1.95,-1.435),{...MAT.photo,tex:tex(imgs['loc-ninh-camp-1967.jpg'])});
+    const q=canvasTex(700,2200,(x,w)=>{ x.fillStyle=ivory; x.font='400 64px Marcellus'; let y=wrapText(x,DATA.quote,w/2,220,600,86,'center'); x.fillStyle=gold; x.font='italic 400 40px Spectral'; wrapText(x,DATA.cite,w/2,y+60,560,54,'center'); });
+    add(box(1.25,.14,.2),at(F,1.55,.07,-1.3),MAT.bronze); add(box(1.25,.045,.18),at(F,1.55,.16,-1.3),GOLD);
+    if(steleGLB){ const M=at(F,1.55,1.87,-1.3), fit=new Float32Array([.62,0,0,0,0,.62,0,0,0,0,.62,0,0,.59,.024,1]);
+      for(const g of steleGLB) add(g.mesh,mul(M,g.name==='bronze'?mul(fit,g.M):g.M),g.name==='bronze'?{base:[.34,.24,.10],rough:.32,metal:.85}:{base:[.016,.048,.03],gran:1,rough:.36,metal:.12,camo:.45,camoSc:.4,nrm:.3}); }
+    else add(box(1.05,3.4,.12),at(F,1.55,1.87,-1.3),{base:[.016,.048,.03],rough:.36,metal:.12,camo:.45,camoSc:.4,nrm:.3});
+    add(box(1.11,.09,.18),at(F,1.55,3.62,-1.3),MAT.bronze); add(box(1.03,.04,.16),at(F,1.55,3.69,-1.3),GOLD);
+    add(plane(.98,3.1),at(F,1.55,1.87,-1.237),{base:[.016,.048,.03],mode:2,tex:q,rough:.34,emis:.05});
+    { const mp=wp(F,1.55,5.6,.2), mt=wp(F,1.55,2.3,-1.26); spot(mp[0],mp[1],mp[2],mt[0],mt[1],mt[2],6.5,.9,[.92,.98,.82]); }
+    const rt=canvasTex(2048,300,(x,w)=>{ x.fillStyle=ivory; x.font='400 64px Marcellus'; x.textAlign='center'; wrapText(x,DATA.route.join('  ·  '),w/2,110,1900,90,'center'); });
+    add(plane(2.6,.38),at(F,0,.55,.752),{...MAT.granite,mode:2,tex:rt});
+    blob(e.x,e.z,3.8,3.4,faceC(e.x,e.z)); colliders.push([e.x,e.z,1.6]); const [bx,bz]=[e.x+(-Math.sin(faceC(e.x,e.z)))*1.5,e.z+(-Math.cos(faceC(e.x,e.z)))*1.5]; colliders.push([bx,bz,1.4]);
+    const [lx,lz]=P(e.th,e.r-3); spot(lx,6.3,lz,e.x,1.3,e.z,20,.84); marker(e); }
+
+  /* archive wall: four photographs */
+  { const e=EX.find(x=>x.id==='archive'), ry=faceC(e.x,e.z), F=frame(e.x,e.z,ry);
+    add(box(9,3.4,.4),at(F,0,1.7,0),MAT.polish); add(box(9.06,.1,.46),at(F,0,3.42,0),MAT.bronze); blob(e.x,e.z,10,2,ry);
+    const half=4.5, dx=Math.cos(ry), dz=-Math.sin(ry); segs.push([e.x-dx*half,e.z-dz*half,e.x+dx*half,e.z+dz*half]);
+    DATA.gal.forEach((g,i)=>{ const cx=-3.3+i*2.2, im=imgs[g.img]; let w=1.9,h=w*im.height/im.width; if(h>1.35){h=1.35;w=h*im.width/im.height;}
+      add(box(w+.16,h+.16,.06),at(F,cx,2.25,.23),MAT.bronze); add(box(w+.06,h+.06,.02),at(F,cx,2.25,.265),{base:[.85,.82,.74],rough:.8}); add(plane(w,h),at(F,cx,2.25,.28),{...MAT.photo,tex:tex(im)});
+      const c=canvasTex(1024,440,(x,W)=>{ x.fillStyle=ivory; x.font='400 64px Marcellus'; let y=wrapText(x,g.t,40,80,950,76); x.fillStyle=grey; x.font='400 40px Spectral'; wrapText(x,g.s,40,y+10,950,52); });
+      add(plane(2,.86),at(F,cx,.95,.202),{...MAT.polish,mode:2,tex:c}); });
+    const [lx,lz]=P(e.th,e.r-3.2); spot(lx,6.4,lz,e.x,1.9,e.z,20,.72); marker(e); }
+
+  /* insignia: the SVG vector files, rendered at 2048 px, each in a glass case under its own museum lamp */
+  { const e=EX.find(x=>x.id==='insignia'), ry=faceC(e.x,e.z), F=frame(e.x,e.z,ry);
+    DATA.ins.forEach((g,i)=>{ const lx=(i-1)*1.75, im=imgs[g.img];
+      add(box(.98,1.08,.98),at(F,lx,.54,0),MAT.polish); add(box(1.04,.05,1.04),at(F,lx,1.105,0),MAT.bronze);
+      add(box(.92,.98,.92),at(F,lx,1.62,0),{kind:5,base:[.02,.025,.03],rough:.05},{reflect:false});
+      add(box(.96,.04,.96),at(F,lx,2.13,0),MAT.bronze);
+      add(box(.03,2.05,.03),at(F,lx,2.12,-.56),MAT.bronze); add(box(.03,.03,.5),at(F,lx,3.13,-.32),MAT.bronze);
+      add(cyl(.075,.17),at(F,lx,3.06,-.08),{base:[.05,.05,.05],rough:.4,metal:1});
+      add(disc(.06,24),at(F,lx,2.97,-.08,Math.PI),{base:[1,.86,.62],emis:4,rough:.5},{reflect:false});
+      const s0=.74, ar=im.width/im.height, w=ar>1?s0:s0*ar, h=ar>1?s0/ar:s0;
+      const ob=add(plane(w,h),at(F,lx,1.62,0),{...MAT.cutout,emis:.18,tex:tex(im)}); ob.spin={F,lx,y:1.62,phase:i*2.1};
+      const c=canvasTex(1024,512,(x,W)=>{ x.fillStyle=gold; x.font='400 76px Marcellus'; wrapText(x,g.t,W/2,150,940,92,'center'); });
+      add(plane(.9,.45),at(F,lx,.7,.492),{...MAT.polish,mode:2,tex:c,emis:.35});
+      const [wx,,wz]=wp(F,lx,0,0); colliders.push([wx,wz,.78]); blob(wx,wz,1.7,1.7,ry);
+      const L=wp(F,lx,2.95,-.08), Tg=wp(F,lx,1.55,.05); spot(L[0],L[1],L[2],Tg[0],Tg[1],Tg[2],7,.9,[1,.9,.74]); });
+    marker(e); }
+
+  /* digital library: a walnut bookcase, the books shown face out */
+  { const e=EX.find(x=>x.id==='library'), ry=faceC(e.x,e.z), F=frame(e.x,e.z,ry), wood={base:[.075,.048,.032],rough:.48};
+    add(box(3.6,3.05,.5),at(F,0,1.525,-.22),wood); add(box(3.76,.12,.66),at(F,0,3.1,-.16),wood); add(box(3.7,.1,.62),at(F,0,.05,-.16),wood);
+    for(const y of[.22,1.12,2.02]) add(box(3.36,.06,.44),at(F,0,y,.15),wood);
+    const sign=canvasTex(1400,220,(x,w,h)=>{ x.fillStyle=gold; x.font='400 120px Marcellus'; x.textAlign='center'; x.fillText('Digital library',w/2,150); });
+    add(plane(2.4,.37),at(F,0,.72,.031),{...wood,mode:2,tex:sign});
+    const shades=['#5a1d1b','#17304d','#1e3b2c','#2b2b30','#3d2a14','#e9e1cd'];
+    DATA.books.forEach((b,i)=>{ const row=i<3?1:0, lx=(i%3-1)*1.08, y=row?2.05+.43:1.15+.43;
+      const t=canvasTex(580,810,(x,w,h)=>{
+        if(b.cover&&imgs[b.cover]){ cover(x,imgs[b.cover],0,0,w,h); return; }
+        const light=shades[i%6]==='#e9e1cd', ink=light?'#2a2418':'#f0dcaa';
+        x.fillStyle=shades[i%6]; x.fillRect(0,0,w,h); const gr=x.createLinearGradient(0,0,w,0); gr.addColorStop(0,'#0006'); gr.addColorStop(.12,'#0000'); x.fillStyle=gr; x.fillRect(0,0,w,h);
+        x.strokeStyle=light?'#8a6a3a':'#c9a86a'; x.lineWidth=4; x.strokeRect(34,34,w-68,h-68); x.lineWidth=1.5; x.strokeRect(46,46,w-92,h-92);
+        x.fillStyle=ink; x.font='400 54px Marcellus'; let yy=wrapText(x,b.title,w/2,210,440,66,'center');
+        x.fillRect(w/2-50,yy+10,100,3); x.font='italic 400 30px Spectral'; wrapText(x,b.src,w/2,yy+70,440,40,'center');
+        x.font='600 26px Spectral'; x.fillText(b.kind,w/2,h-80); });
+      add(box(.6,.84,.11),at(F,lx,y,.18,-.06),{base:[.82,.78,.7],rough:.7});
+      add(plane(.6,.84),at(F,lx,y,.236,-.06),{base:[1,1,1],mode:1,tex:t,rough:.45,emis:.08}); });
+    const half=1.85, dx=Math.cos(ry), dz=-Math.sin(ry); segs.push([e.x-dx*half,e.z-dz*half,e.x+dx*half,e.z+dz*half]);
+    blob(e.x,e.z,4.2,1.8,ry); const [lx,lz]=P(e.th,e.r-3); spot(lx,6.2,lz,e.x,1.8,e.z,15,.84); marker(e); }
+
+  /* the museum theater: one screen, films change with the arrows */
+  { const e=EX.find(x=>x.id==='theater'), ry=faceC(e.x,e.z), F=frame(e.x,e.z,ry);
+    add(box(5.2,3.4,.4),at(F,0,1.7,0),MAT.polish); add(box(5.26,.1,.46),at(F,0,3.42,0),MAT.bronze);
+    add(box(4.5,2.6,.06),at(F,0,1.95,.21),{base:[.012,.012,.012],rough:.3});
+    const sc=document.createElement('canvas'); sc.width=1280; sc.height=720; const sx=sc.getContext('2d');
+    const scrTex=tex(sc);
+    function drawScreen(){ const f=FILMS[reelI], w=1280, h=720;
+      const g2=sx.createRadialGradient(w/2,h/2,80,w/2,h/2,760); g2.addColorStop(0,'#17201c'); g2.addColorStop(1,'#030404'); sx.fillStyle=g2; sx.fillRect(0,0,w,h);
+      sx.fillStyle=gold; sx.font='400 34px Spectral'; sx.textAlign='center'; sx.fillText(`Film and interviews  ·  ${reelI+1} of ${NF}`,w/2,84);
+      sx.strokeStyle='#e9e6dc'; sx.lineWidth=5; sx.beginPath(); sx.arc(w/2,238,62,0,Math.PI*2); sx.stroke();
+      sx.fillStyle='#e9e6dc'; sx.beginPath(); sx.moveTo(w/2-18,206); sx.lineTo(w/2+32,238); sx.lineTo(w/2-18,270); sx.closePath(); sx.fill();
+      sx.font='400 64px Marcellus'; let yy=wrapText(sx,f.title,w/2,400,980,76,'center'); sx.fillStyle='#aeb6b2'; sx.font='400 32px Spectral'; wrapText(sx,f.desc,w/2,yy+20,980,44,'center');
+      sx.fillStyle='#cdae72aa'; sx.font='400 150px Marcellus'; sx.fillText('‹',70,410); sx.fillText('›',w-70,410);
+      sx.fillStyle='#cdae72'; for(let k=0;k<NF;k++){ sx.beginPath(); sx.arc(w/2+(k-(NF-1)/2)*30,h-46,k===reelI?9:5,0,Math.PI*2); sx.fill(); } }
+    screenUpd=()=>{ drawScreen(); gl.bindTexture(gl.TEXTURE_2D,scrTex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,sc); gl.generateMipmap(gl.TEXTURE_2D); };
+    screenUpd();
+    add(plane(4.3,2.42),at(F,0,1.95,.245),{base:[1,1,1],mode:1,tex:scrTex,emis:.95,rough:.25});
+    const half=2.6, dx=Math.cos(ry), dz=-Math.sin(ry); segs.push([e.x-dx*half,e.z-dz*half,e.x+dx*half,e.z+dz*half]);
+    blob(e.x,e.z,5.6,1.8,ry); const [lx,lz]=P(e.th,e.r-3.4); spot(lx,6.4,lz,e.x,.9,e.z,7,.86); marker(e); }
+
+  /* committee plaque */
+  { const e=EX.find(x=>x.id==='team'), F=frame(e.x,e.z,faceC(e.x,e.z));
+    add(box(.18,1.25,.18),at(F,0,.62,0),MAT.bronze); add(box(1.9,1.3,.08),at(F,0,1.55,.05,-.2),{...MAT.bronze,base:[.16,.12,.07]});
+    const t=canvasTex(1600,1100,(x,w)=>{ x.fillStyle='#fff6e2'; x.font='400 96px Marcellus'; x.textAlign='center'; x.fillText('Meet the team',w/2,150); let y=330;
+      for(const [n,r] of DATA.team){ x.font='400 80px Marcellus'; x.fillText(n,w/2,y); x.font='400 46px Spectral'; y=wrapText(x,r,w/2,y+70,1400,58,'center')+90; } });
+    add(plane(1.78,1.22),at(F,0,1.55,.096,-.2),{...MAT.bronze,base:[.16,.12,.07],rough:.38,mode:2,tex:t,camo:.2});
+    blob(e.x,e.z,2.2,1.4,faceC(e.x,e.z)); colliders.push([e.x,e.z,.9]); const [lx,lz]=P(e.th,e.r-3); spot(lx,6,lz,e.x,1.5,e.z,13,.88); marker(e); }
+
+  /* the donation exhibit: a gold-lit stele on a stepped dais, the room's showpiece */
+  { const e=EX.find(x=>x.id==='donate'), ry=faceC(e.x,e.z), F=frame(e.x,e.z,ry);
+    add(cyl(2.3,.16,64),at(F,0,.08,.25),MAT.granite); add(disc(2.3,64),at(F,0,.161,.25),MAT.granite);
+    add(cyl(2.32,.025,64),at(F,0,.165,.25),GOLD);
+    add(cyl(1.8,.16,64),at(F,0,.24,.25),MAT.polish); add(disc(1.8,64),at(F,0,.321,.25),MAT.polish);
+    add(cyl(1.82,.025,64),at(F,0,.325,.25),GOLD);
+    const y0=.33, Hh=3.3, Ww=2.0;
+    add(box(Ww,Hh,.42),at(F,0,y0+Hh/2,0),MAT.polish);
+    add(box(Ww+.16,.12,.56),at(F,0,y0+Hh+.06,0),GOLD); add(box(Ww+.04,.06,.5),at(F,0,y0+Hh+.15,0),GOLD);
+    const fw=Ww-.14, fh=Hh-.2, fz=.215, bar=.045;
+    add(box(fw,bar,.03),at(F,0,y0+.1+fh,fz),GOLD); add(box(fw,bar,.03),at(F,0,y0+.1,fz),GOLD);
+    add(box(bar,fh,.03),at(F,-fw/2,y0+.1+fh/2,fz),GOLD); add(box(bar,fh,.03),at(F,fw/2,y0+.1+fh/2,fz),GOLD);
+    const foil=(x,w,y0_,y1)=>{ const g=x.createLinearGradient(w*.15,y0_,w*.85,y1); g.addColorStop(0,'#a77d36'); g.addColorStop(.3,'#f4dc98'); g.addColorStop(.48,'#fff3cf'); g.addColorStop(.62,'#d6b26a'); g.addColorStop(1,'#a77d36'); return g; };
+    const t=canvasTex(1200,2040,(x,w,h)=>{ x.textAlign='center';
+      x.fillStyle=gold; x.font='400 40px Marcellus'; if('letterSpacing' in x) x.letterSpacing='14px'; x.fillText(DATA.motto.toUpperCase(),w/2,96); if('letterSpacing' in x) x.letterSpacing='0px';
+      x.fillStyle=foil(x,w,120,230); x.font='400 108px Marcellus'; x.fillText('Help fund this trip',w/2,230);
+      x.fillStyle=ivory; x.font='italic 400 50px Spectral'; x.fillText(DATA.tag[0],w/2,320); x.fillText(DATA.tag[1],w/2,384);
+      const q=760, qx=(w-q)/2, qy=460;
+      x.fillStyle=foil(x,w,qy,qy+q); x.fillRect(qx-30,qy-30,q+60,q+60); x.fillStyle='#0b0c0c'; x.fillRect(qx-18,qy-18,q+36,q+36);
+      x.fillStyle=foil(x,w,qy,qy+q); x.fillRect(qx-10,qy-10,q+20,q+20);
+      x.fillStyle='#fff'; x.fillRect(qx,qy,q,q); x.imageSmoothingEnabled=false; x.drawImage(imgs['donate-qr.png'],qx+30,qy+30,q-60,q-60); x.imageSmoothingEnabled=true;
+      x.fillStyle=ivory; x.font='400 66px Marcellus'; x.fillText('Scan or tap to donate',w/2,qy+q+130);
+      x.fillStyle=foil(x,w,1400,1520); x.font='400 112px Marcellus'; x.fillText(DATA.goal,w/2,qy+q+290);
+      x.fillStyle=foil(x,w,1560,1580); x.fillRect(w/2-260,qy+q+340,520,4);
+      x.fillStyle=grey; x.font='400 42px Spectral'; wrapText(x,DATA.dates,w/2,qy+q+430,980,58,'center'); });
+    add(plane(fw-.06,fh-.06),at(F,0,y0+.1+fh/2,.212),{...MAT.polish,base:[.014,.015,.017],mode:2,tex:t,emis:.05});
+    /* a soft sheen that sweeps the gold face every few seconds, and a warm aura behind it */
+    const sh=add(plane(.7,fh),at(F,0,y0+.1+fh/2,.24),{kind:7,base:[1,.86,.6],alpha:0},{reflect:false}); sh.sweep={F,y:y0+.1+fh/2,w:fw};
+    const ha=add(plane(6.2,6.2),at(F,0,y0+Hh/2+.2,-.35),{kind:6,base:[1,.72,.36],alpha:.32},{reflect:false}); ha.breathe=.32;
+    /* two gold torchères that wash the stele with warm light */
+    for(const sd of[-1,1]){ const tx=sd*1.45, tz=.95;
+      add(cyl(.05,1.55,16),at(F,tx,.33+.78,tz),GOLD); add(cyl(.17,.04,24),at(F,tx,.36,tz),GOLD);
+      add(cyl(.2,.1,24),at(F,tx,1.92,tz),GOLD); add(disc(.19,32),at(F,tx,1.972,tz),{base:[1,.82,.55],emis:4.6,rough:.6},{reflect:false});
+      const g=add(plane(1.6,1.6),at(F,tx,2.02,tz),{kind:6,base:[1,.78,.45],alpha:.62},{reflect:false}); g.bill=true;
+      const [px,,pz]=wp(F,tx,2.05,tz), [qx,qy,qz]=wp(F,tx*.25,2.2,.2); spot(px,2.05,pz,qx,qy,qz,9,.62,[1,.8,.55],true); }
+    /* a few gold motes drifting up around the dais: slow, sparse, never in the way */
+    for(let i=0;i<34;i++){ const a=Math.random()*Math.PI*2, r=1.2+Math.random()*1.3; motes.push({F,x:Math.cos(a)*r,z:.25+Math.sin(a)*r*.75,ph:Math.random(),sp:.05+Math.random()*.05,sz:.035+Math.random()*.04}); }
+    blob(e.x,e.z,4.4,3.4,ry,.5); colliders.push([e.x,e.z,1.6]);
+    const [lx,lz]=P(e.th,e.r-3.2); spot(lx,6.4,lz,e.x,1.9,e.z,17,.86,[1,.86,.64]); marker(e); }
+
+  spot(0,8,0,0,0,0,4.5,.93,[1,.92,.8]);                 /* light on the medallion */
+  /* upload lights */
+  const LP=new Float32Array(60),LD=new Float32Array(60),LC=new Float32Array(60),LK=new Float32Array(20);
+  lights.slice(0,20).forEach((l,i)=>{ LP.set(l.p,i*3); LD.set(l.d,i*3); LC.set(l.c,i*3); LK[i]=l.cut; });
+  gl.uniform3fv(U.uLP,LP); gl.uniform3fv(U.uLD,LD); gl.uniform3fv(U.uLC,LC); gl.uniform1fv(U.uLCut,LK); gl.uniform1i(U.uNL,Math.min(20,lights.length));
+  $('#lt').textContent='The memorial is ready.'; startBtn.disabled=false; startBtn.focus();
+  requestAnimationFrame(frameLoop);
+}
+
+/* --- per-object draw --- */
+const markerMesh=plane(.5,.5), moteMesh=plane(1,1);
+function jn(x,y){ const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);
+  const h=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return s-Math.floor(s); };
+  return h(xi,yi)*(1-sx)*(1-sy)+h(xi+1,yi)*sx*(1-sy)+h(xi,yi+1)*(1-sx)*sy+h(xi+1,yi+1)*sx*sy; }
+const VO_ENV='AAAAAAAAAAAAAAIAJgyFPuB/8YGxU1cjOx56PNdg/2X/Z/+E/5/0qb9+YjIbCw0GHA87F3o1sWOeblUzJREfDR0LFgkyHXZhoYajcJdMiTyANXcvaChRHzUVGQoHAgEAAQAFAg0FEwcXCDcajmjexfa194flhrJ3i1yDYnVfXkdONEAmMBocDAsEAwEBAAEACAMvF3FEimGHUa6X2L/mnu+e8MDn6t7u1uHU3tnN2qzLdbpUum6wg4NOUSA/Fj4WRBhtQbS04fDh6sbCi2lkMopmx73ettGiol2JTbi15fXe9rPKeHZdO35gpH2lYZNKg0F0O2MxTiU8GTIUKA8cCg4FBAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIBIxCBRNxp/Gz/af9r/3j/p//g/tblnZlLTRs9FzoVKQ8hEB0QQiGma+6k/Ij+Z/hs2XSMUD0cIBEtGGM6pnrJttPF1tXIwYtfPxsZCSgUZlSjrqzAg3pQLkAmQSc+HjkXLxQcDQoEAgEAAAAAAAAAAAEAIRRkTHdKTSEwER8LLBaCadvL0Jx+PEgZXiudbqV2YjciDQsFLyOFj8XmyN+hlGQ4NhM6HmNIbTpXIlwncDlaKjESIQs5HnZlpaKkkntPRBwkDCsQWTSOZadmsHmvg45ZXCc+FkYaczGmQLVCkzZbI1UpgD+nR75SxmvFhMyp2+He9b/LhWloQYx4sbuxuK2sqp+QcWUxYTKUgryqtZKOcGA/WjCBWKiMtIu0hrSOrYqSYWk8TT1bWoiSq661lrNgtVuuVIQ7RR0YCgwFIA5aQZWWpqiThXdZWTU4GyEOMBhoS5d5kWZjLlsxlojKt9OI2WTeY7xci0uYfMng2v/Q9q/AbVgsFxYOJxFfPK6r1+/F45KVXz1dLIlgrKC0qbOotbS5xbKul4BsWk9BWVBxXmY9PBoYCBEHLiJkZYSKgXJwT08rJhANBQ0FJhJbOpJ/tJjJn9eO36rjyd3Jz5y7drWStreGZzscEgYQCUI/mLrF7r3VsbS1pL2KvFykQHcvbUiVl7jYrsR5XU4vRzxDNTkqLiAjEhwKFggPBgcCAQAAAAAAAAAAAAAAAAAfGHd70eT4+ffc5KTXddaBwIWZYpqAtLijjWw6Qxg4FEUacD2hd6mLgmlUMkYxQC4tHhsNEQYNBQwECgQFAgIBAAAAAAAABgQnHmtYuYfhiLBeUCQcDBYIGQlNGbdF8lbOSnQoLA4dCx4LIQxVHbdH5WrRjreCr4qznLKarIOcYXpEUS1LLXRTpW62a7V6uLqnrWpMOhlaNZlqp3xyQjATKBBWOYRzlnafbaZpp2mkbaB3lGh5RFIjNxQtECwRNBs4GzUYLhYfDhAHBQIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEEAgcDMhyYeerQ/8D/d/9d6mLUh+bh/fn/4f/A/57we7lUZyhLHI9O4p/+0//z+e/Svq+FydXOy5xZjDayWcdqrVmDQmU2Vi1LJT8eNBgrEh8MDwYFAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEPB1Idvkv4Wv9a/1zQUGolQhaJNOBf94flu9jQ2OHf7eLR0qi6fbuRv7STalomTBxqNqGL0eTk/s/aq4Wpo6KMdDxDGEMmfHmot5ufZ0guFBoMMR1TMl44UjJGKz4nOCIoFRQICwQNBQ4GCwUFAgEAAAAAAAAAAAANCEAzlYvd3vPizqx/Tz4dMh5lRbV447Hhtc+cwovIftdz35fUzJyBTCceChMHNh+JbsaUyW+NQlcie0izh8OjxLLLxdfswMt0Vy8WJBVRKplcxJTLtM7O0NG6tn5nNyEPCBoPZlq1zqu0Yz9IIXVerJ7BibeAjFRpPHJvd29lVVNAPi4qHRcMCQQGAgsGDQYIBAQCAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMBMCKVhuav/oH/bv+I/7b/n/9s/1v/avym7cvDm3hNLxUSCDQbg2PArdbc4+PqscuGiEhxSJWDso+tcolHYyd5SL+38vXq9K28aVtaMoluu7vJuMWlxavGosJwsFOGNnNAm5q50Z2lZUVMJ1suYTBRKEAePRpBGz8aLhIYCA4FDQUKBAUCAQAAAAAAAAAAAAIBEQ5FNZdt3Jn5kv9v/1//XPVa0VexcLezt76qqK2ytce0wrG2trywtop6US8rEB8MPR2DQbdJvEarT5pvgmtWQCwhLyReUpKJr663uba9srekmH5RRB4ZCQ8IEgssGnFfrZ23holKQx0nEj4fVzRaLGc/flmBYXpdcFNhQlEuRB83FigOFAcHAgIBAQABAAEAAQAHAh0LUS2cjNDg3eDdweCj44/FfIBPVixcNlw4TSk+Hy8YIg4aCRMHCwQFAgMBAgEZCFowo37IyszRybzNn9SD1GjKar2ArF6SOXwrbydaIDgUGgkOBQoEBQICAQAAAAAAAAAAAAAAAAAABAIlF3FbxKvtscqFb0YzGCoPLxFeL76N+Lr/p/9z/2H/bvp47GzbcsqJrJqRl56zs8+ZkH9alIidd3pCSR0jDBQIJxZmN7Jt2pTVm72QlWFVKR4LJBNgTYN9XjkqEDQfakxzO2oyjGGuaKdVdzY5FhQIDQUuE3c6smjFj8Oru62xoKN4ikNhJ0IcOhw2GS4WJBMYCw0FCgMKBAsECgQGAwIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYDLyCDadKm96D/fPCFz6jDt93I9Mbcl4tFORQaChUJORuTYdm28tb80v677aSzboFHhmmHUnE9cD+LW6ieoatqVj0fXzemjM3dwct/ZDAaGg1HN3duZz8yExkNLhxnRpKDkodpTjAXHQw1IkYpQiE4GCgQFgwJBgIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAxkLVCC8VPlk/3X/t//h98vId24wKA8SCDMYj17iuPjm68zgoeaU5pmxeV4yPhhqQamaw7bBtKuTfUJaIFwke0KniMnO1/Dg+uvz8dPojdFmtVKkbJ2FhHBSNyAOEAoyKGtKi1GSTphbp42ztbnKv9fA0LWjkWBZLCsQHQoZCRAGLSOBjrTHmXxhMD0WLxE1F1AwXzVYM00vQyc7HzIYIw4QBgUCAgABAAEAAQABAAEABgM4IJti4ov3kPCNuWiHQ6V74Nf49v39///u77CkZjtiPJygxN6+0Y17TSo2HEEnSCZAHjIWKhAkDhwLEQoHBAIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQRhWTh2fnv9dP6z/PDwnuTP6xR1m7LbJ9vmIvI1fT64tybano6qILCyJB/ZjyLesDezPK6zohoUSNFGWgrmkWaPWgoUSNYKkUdJg4YCBMHMR15Zq+tusW7yMK0xXynXHg4bkBwPkogHwsRBi0fdHakuKe1nJmKcGY7QBo3HEItQyw5IDEWKREdDA0GBAEBAAAAAAAAAAAAGQ5kVb257M7ludKb48riuZVTPhY9Fnw/jlNyO35cmpV0TzQULRFEGUgaWCCPQ65jomqUaY5he0ZOJCUOFAcTBzEdWENLJygOJhI6GW01qV/AgcSTy5XJlrujpKV7YUEgJBBKQZeoze/C1pdtmn6qm45bbSxzLo9HlFJ9Q3s8l0isXJtoYzdFIVlEW1lUV2x1gIh2a1I3KxQgDioQMRE3Fj4fPho4GC4THQ0MBQMBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsdkojKw49jTh54L9NV/Gj2dNFdrUbDZu+1+drUm4ZAPhUeCjcgdF51UzcbGA0yKG1UraXS7dT3scBxUjQYGQspFVItakVkUFdESjU5JCUTFwkUBw8FCwQMBwkGBAIBAAEAAAAAAAIBEAc8IYFmuMPI6bvVn6h5dUcwHQ0RCQ8HCAQDAgAAAAAAAAAAAQAGBDIukaXk8fXt1KaxabuJ1N20v3tTeFVxUTseFwocFkpDmJ7G57TTc24wIw4HCQQkFVw9flF5T2c/VitLID4YJw8QBwQCAQAAABUHYCzBXuhn2FbaV+1o53rLn51zYS5BF2hAvbHx2faS3mOUPjgUGwtNJ6Fu2tLn+d3jtYxyPT8ZRx6BQ7BGqz52LTUZOSNwS3U6SRxKMIuOvMPCxr/Gub6rkaFipmy0nr/Av8G4tLGjrZKwjbaLsW2eSYxLflRsSlo4Sic8HS8VIQ0RBwYDAgEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAQ/HJde4LjtyalpRBweDzAnTk1/freq1bLWmc5wzXnPr7WrhFN/UZ+Br3ewabBasku4SL1RvWzCpczUw8uRd3FKl5q6u7WVsIeug51jcDM7FkEdl3Dj3+361+azsXNNNBg6Hn1hsrGtonJNMRYfDSINGwkPBi0XhmTKxM28u4+wfqp/oW2NQm8qRRoeChgKLho4JSseFgwJBAcFBgQDAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEFAzEblXbn3/30/u/89OzZy7CYn1hlOztrfKvQts2FeD4nFwwxHIJiwr+2rHNFNxMvElo7kpCur7Gqq52ddKSAz93q9dnQoItsP3RJjVaHWHdOZj9TLj8iLxokEhcKCgUDAgEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+const FIG_FS=`#version 300 es
+precision highp float; precision highp sampler3D;
+in vec3 vW;
+#ifdef VOLUME
+layout(location=0) out vec4 o; layout(location=1) out vec4 o2;
+#else
+out vec4 o; uniform sampler2D uFrontT; uniform vec2 uRes2;
+#endif
+uniform vec3 uEye; uniform float uTime,uTalk,uOpen,uForm,uPx; uniform float uHist[32]; uniform sampler3D uN3;
+const vec3 C=vec3(0.,1.60,0.); const float TAU=6.28318;
+float sat(float x){return clamp(x,0.,1.);}
+float n3(vec3 p){return texture(uN3,p).r;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+/* loudness of the narration x steps ago: distance from the centre is time, so speech travels outward */
+float voice(float x){ x=clamp(x,0.,30.9); int i=int(x); return mix(uHist[i],uHist[i+1],fract(x)); }
+float wisp(vec3 q){
+  vec3 w=vec3(n3(q*.9+.13),n3(q+.51),n3(q*1.1+.83))-.5; q+=w*.42;
+  float n=n3(q*1.25)*.58+n3(q*2.8+w*.4)*.27+n3(q*6.1-vec3(0.,uTime*.03,0.))*.15;
+  float r=1.-abs(n3(q*1.6+.37)*2.-1.); r*=r; r*=r; float f=1.-abs(n3(q*3.7+w*.6+.71)*2.-1.); f=pow(f,8.);
+  return smoothstep(.45,.80,n)*.80+(r*.45+f*.38)*smoothstep(.40,.66,n); }
+float dens(vec3 P){
+  float rp=length(P.xz); if(rp>1.07||P.y<0.||P.y>3.08) return 0.;
+  vec3 q=P-C; float r=length(q), w=voice(r*22.);
+  /* breath: each syllable shoves the smoke outward as it passes */
+  q*=1.-.20*w*exp(-r*1.1);
+  vec3 s=q; s.xz=rot(.62/(.30+r)+uTime*.16)*s.xz; s.xy=rot(.5*sin(uTime*.11)+.30/(.35+r))*s.xy;
+  float n=wisp(s*.50-vec3(0.,uTime*.018,0.));
+  float R=.52+.12*uTalk+.46*(n3(s*.55+vec3(0.,uTime*.02,.3))-.5), ball=smoothstep(R+.24,R-.26,r);
+  float d=(n*1.55+.05)*ball*(.95+1.5*w);
+  /* column feeding it, wisps leaving it, pool on the floor */
+  float y=P.y; vec2 sw=vec2(sin(y*2.3-uTime*.5),cos(y*1.9-uTime*.42))*.075*smoothstep(.0,.8,y);
+  float rs=length(P.xz-sw), wd=mix(.36,.12,smoothstep(.0,.55,y))+.20*smoothstep(.75,1.35,y);
+  float stem=exp(-pow(rs/wd,2.))*smoothstep(C.y+.1,1.0,y), top=exp(-pow(rs/(.20+.30*max(y-C.y,0.)),2.))*smoothstep(C.y,C.y+.35,y)*smoothstep(3.05,1.95,y), pool=exp(-y*8.)*smoothstep(1.05,.2,rp);
+  float a=stem+top*.60+pool*1.2; if(a>.02){ vec3 u=P*.40-vec3(0.,uTime*.050,0.); u.xz=rot(uTime*.10-y*.9)*u.xz; d+=(wisp(u)*(a+stem*1.3)+stem*.10)*(.85+.6*w); }
+  return d*smoothstep(1.07,.72,rp)*smoothstep(-.05,.45,uForm*3.5-y); }
+vec2 cyl(vec3 ro,vec3 rd,float r){ float a=dot(rd.xz,rd.xz),b=dot(ro.xz,rd.xz),c=dot(ro.xz,ro.xz)-r*r,h=b*b-a*c; if(h<0.) return vec2(1.,-1.); h=sqrt(h); return vec2(-b-h,-b+h)/a; }
+void main(){
+  vec3 ro=uEye, rd=normalize(vW-uEye); vec2 b=cyl(ro,rd,1.07); if(b.y<0.) discard;
+  float ta=max(b.x,.05), tb=b.y; if(abs(rd.y)>1e-4){ float y0=(.012-ro.y)/rd.y, y1=(3.08-ro.y)/rd.y; ta=max(ta,min(y0,y1)); tb=min(tb,max(y0,y1)); } if(tb<ta) discard;
+  const vec3 WARM=vec3(1.55,.92,.44), COOL=vec3(.42,.58,.92), LASER=vec3(.62,.92,1.30);
+#ifdef VOLUME
+  const int NS=52; float dt=(tb-ta)/float(NS), jt=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uTime*7.13);
+  vec3 A=vec3(0.); float T=1.;
+  for(int i=0;i<NS;i++){ float t=ta+(float(i)+jt)*dt; vec3 P=ro+rd*t; float d=dens(P); if(d<.006) continue;
+    vec3 L=C-P; float r=length(L); L/=max(r,.02);
+    /* light from inside, shadowed by the smoke it has to cross; cool light from the floor */
+    float s1=dens(P+L*min(.10,r*.6)), s2=dens(P-vec3(P.x*.5,.13,P.z*.5));
+    float w=voice(r*22.), core=exp(-(d*.35+s1)*1.9)/(.09+r*r*4.6), up=exp(-(d*.3+s2)*2.4)/(.45+P.y*P.y*.8);
+    vec3 lc=vec3(.022,.028,.044)+mix(vec3(1.5,.62,.20),vec3(1.7,1.15,.68),exp(-r*3.2))*core*(.055+.62*uTalk*uTalk+.10*uTalk)+WARM*w*w*.46*exp(-r*1.5)*exp(-s1*1.2)+COOL*up*.60+vec3(.34,.42,.58)*sat((d-s2)*.9)*.42;
+    float a=1.-exp(-d*dt*9.5); A+=T*lc*a; T*=1.-a*.93; if(T<.02) break; }
+  o=vec4(A,1.-T); o2=vec4(0.);
+#else
+  /* smoke layer, with its sampling grain filtered out */
+  vec2 uv=gl_FragCoord.xy/uRes2, px=1./vec2(textureSize(uFrontT,0)); vec4 m=texture(uFrontT,uv)*.36;
+  for(int i=0;i<8;i++){ float a=float(i)*TAU/8.; m+=texture(uFrontT,uv+px*vec2(cos(a),sin(a))*(i%2==0?.8:1.5))*.08; }
+  vec3 col=m.rgb; float al=m.a;
+  /* the voice, traced by laser on a sheet that always faces the visitor: centre is now, edges are a second ago */
+  vec3 f=normalize(vec3(ro.x,0.,ro.z)), sd=vec3(f.z,0.,-f.x); float dn=dot(rd,f), live=smoothstep(.55,1.,uForm);
+  if(abs(dn)>1e-3){ float t=-dot(ro,f)/dn; if(t>ta&&t<tb){ vec3 P=ro+rd*t; float x=dot(P,sd), ax=abs(x), y=P.y-C.y;
+    float fall=smoothstep(.92,.10,ax), v=voice(ax*26.), g=0.;
+    if(ax<.95&&abs(y)<.5){ float sm=dens(P);
+      for(int k=0;k<5;k++){ float fk=float(k), am=(.006+.19*v)*(1.-.19*fk)*fall*fall, ph=ax*(46.+fk*3.)-uTime*9.+fk*.5, yy=am*sin(ph)*(.70+.30*sin(ax*17.-uTime*2.3));
+        float sl=am*cos(ph)*(46.+fk*3.), lw=.0016+uPx*t*.7, dd=abs(y-yy)/sqrt(1.+sl*sl*.55); g+=(exp(-pow(dd/lw,2.))+.10*exp(-dd/.012))*(k==0?1.:.42-.05*fk); }
+      col+=mix(LASER,WARM,sat(v*.9-ax*.4))*g*fall*(.34+.75*sat(sm*1.4))*(.42+1.2*v)*live; } } }
+  /* laser sheets: one drifting level through the cloud, thin beams rising from the projector */
+  float ys=C.y+.34*sin(uTime*.27); if(abs(rd.y)>1e-4){ float t=(ys-ro.y)/rd.y; if(t>ta&&t<tb){ vec3 P=ro+rd*t; float w=min(.0038/max(abs(rd.y),.012),.22); col+=LASER*w*dens(P)*1.5*live; } }
+  for(int i=0;i<5;i++){ float a=float(i)*.6283+uTime*.07; vec3 pn=vec3(cos(a),0.,-sin(a)); float q=dot(rd,pn); if(abs(q)<1e-4) continue; float t=-dot(ro,pn)/q; if(t<ta||t>tb) continue; vec3 P=ro+rd*t;
+    float s=dot(P,vec3(sin(a),0.,cos(a))), rc=.40-.10*P.y; if(P.y>C.y+.1||rc<0.) continue; col+=LASER*exp(-pow((abs(s)-rc)/(.0022+uPx*t),2.))*(.05+dens(P)*.9)*.42*min(1.,.4/max(abs(q),.25))*live*smoothstep(C.y+.1,.9,P.y); }
+  /* projector on the floor; speech rings out across it */
+  if(rd.y<-1e-3){ float t=(.014-ro.y)/rd.y; vec3 P=ro+rd*t; float r=length(P.xz), a=atan(P.x,P.z), p=max(uPx*t/max(-rd.y,.15),.0022);
+    float g=exp(-pow((r-.40)/(.0035+p),2.))+.45*exp(-pow((r-.47)/(.002+p),2.))*step(.4,fract(a/TAU*36.+uTime*.03)); float v=voice(max(r-.40,0.)*34.)*step(.40,r);
+    col+=(LASER*.62*g+WARM*v*v*.20*smoothstep(1.02,.45,r)+COOL*.10*smoothstep(.42,.0,r))*(1.-al*.7)*smoothstep(0.,.2,uForm); }
+  float fd=smoothstep(.45,1.4,length(ro.xz)); o=vec4(max(col,0.)*fd,sat(al)*fd);
+#endif
+}`;
+/* --- the narrator: smoke that carries the voice --- */
+const FIG=(()=>{ if(!fExt) return null; try{
+  const p=mkPr(`#version 300 es
+layout(location=0) in vec3 aP; uniform mat4 uVP,uM; uniform float uMirror; out vec3 vW; out vec4 vS;
+void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; vS=uVP*w; if(uMirror>.5) w.y=-w.y; gl_Position=uVP*w; }`,FIG_FS), pv=mkPr(`#version 300 es
+layout(location=0) in vec3 aP; uniform mat4 uVP,uM; out vec3 vW; void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; gl_Position=uVP*w; }`,FIG_FS.replace('#version 300 es','#version 300 es\n#define VOLUME'));
+  const c=mkPr(`#version 300 es
+layout(location=0) in vec3 aP; uniform mat4 uVP,uM; uniform float uMirror; out vec4 vS;
+void main(){ vec4 w=uM*vec4(aP,1.); vS=uVP*w; if(uMirror>.5) w.y=-w.y; gl_Position=uVP*w; }`,`#version 300 es
+precision highp float; in vec4 vS; uniform sampler2D uT; uniform float uGain; out vec4 o;
+void main(){ vec2 uv=vS.xy/vS.w*.5+.5; o=texture(uT,uv)*uGain; }`);
+  /* tileable 3D noise, 64 cubed, four octaves */
+  const N=64, d=new Uint8Array(N*N*N); let sd=7; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
+  const f=new Float32Array(N*N*N);
+  for(const [g,w] of [[4,.5],[8,.27],[16,.15],[32,.08]]){ const L=new Float32Array(g*g*g).map(rnd), s=g/N;
+    const ax=[...Array(N)].map((_,i)=>{ const u=i*s, k=Math.floor(u), q=u-k; return [k%g,(k+1)%g,q*q*q*(q*(q*6-15)+10)]; });
+    for(let z=0,i=0;z<N;z++){ const [z0,z1,tz]=ax[z]; for(let y=0;y<N;y++){ const [y0,y1,ty]=ax[y], a=(z0*g+y0)*g,b=(z0*g+y1)*g,e=(z1*g+y0)*g,h=(z1*g+y1)*g;
+      for(let x=0;x<N;x++,i++){ const [x0,x1,tx]=ax[x], m=(o)=>L[o+x0]+(L[o+x1]-L[o+x0])*tx, p0=m(a)+(m(b)-m(a))*ty, p1=m(e)+(m(h)-m(e))*ty; f[i]+=w*(p0+(p1-p0)*tz); } } } }
+  let lo=1,hi=0; for(const v of f){ if(v<lo) lo=v; if(v>hi) hi=v; } for(let i=0;i<f.length;i++) d[i]=(f[i]-lo)/(hi-lo)*255;
+  const t3=gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_3D,t3); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,N,N,N,0,gl.RED,gl.UNSIGNED_BYTE,d); gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D,k,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.activeTexture(gl.TEXTURE0);
+  const loc=(q,ns)=>Object.fromEntries(ns.map(k=>[k,gl.getUniformLocation(q,k)]));
+  gl.useProgram(pr);
+  const UN=['uVP','uM','uMirror','uEye','uTime','uTalk','uOpen','uForm','uFace','uPx','uNod','uN3','uFrontT','uBackT','uRes2','uHist'];
+  return {p,pv,c,t3,u:loc(p,UN),uv:loc(pv,UN),v:loc(c,['uVP','uM','uMirror','uT','uGain']),
+    env:Uint8Array.from(atob(VO_ENV),ch=>ch.charCodeAt(0)),talk:0,open:0,live:0,hist:new Float32Array(32),form:0,face:0,fbo:null,vf:null,M:null,q:1}; }catch(e){ console.warn('smoke:',e); gl.useProgram(pr); return null; } })();
+const figMesh=plane(1,1);
+function figUpdate(t,dt,eye){ const F=FIG; let L=0,O=0;
+  if(!vo.paused&&!vo.ended){ const u=vo.currentTime*30, i=Math.floor(u), k=u-i, n=F.env.length/2; if(i+1<n){ L=(F.env[i*2]*(1-k)+F.env[i*2+2]*k)/255; O=(F.env[i*2+1]*(1-k)+F.env[i*2+3]*k)/255; } }
+  F.talk+=(L-F.talk)*(1-Math.exp(-dt*(L>F.talk?26:9))); F.open+=(O-F.open)*(1-Math.exp(-dt*30));
+  F.live+=((!vo.paused&&!vo.ended?1:0)-F.live)*(1-Math.exp(-dt*4)); /* recent speech, 45 ms apart, read straight from the narration track */
+  for(let k=0,n=F.env.length/2;k<32;k++){ const u=(vo.currentTime-k*.045)*30, i=Math.floor(u); let v=0; if(i>=0&&i+1<n) v=(F.env[i*2]*(1-u+i)+F.env[i*2+2]*(u-i))/255; F.hist[k]=v*v*(3-2*v)*F.live; }
+  if(started) F.form=Math.min(1,F.form+dt/(rm?.01:3.6));
+  const want=Math.atan2(eye[0],eye[2]); let df=((want-F.face+Math.PI*3)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI; F.face+=df*(1-Math.exp(-dt*2.2));
+  const k0=Math.min(1,1.6/scale)*F.q, k1=Math.min(1,.62/scale)*F.q, s=Math.max(8,Math.round(W*k0)), hh=Math.max(8,Math.round(H*k0)), vw=Math.max(8,Math.round(W*k1)), vh=Math.max(8,Math.round(H*k1));
+  if(!F.fbo||F.fbo.w!==s||F.fbo.h!==hh){ if(F.fbo){ gl.deleteFramebuffer(F.fbo.f); gl.deleteTexture(F.fbo.t); } if(F.vf){ gl.deleteFramebuffer(F.vf.f); gl.deleteTexture(F.vf.t); gl.deleteTexture(F.vf.t2); }
+    gl.activeTexture(gl.TEXTURE6); F.fbo=mkFbo(s,hh); const A=mkFbo(vw,vh), B=mkFbo(vw,vh); gl.deleteFramebuffer(B.f); gl.bindFramebuffer(gl.FRAMEBUFFER,A.f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,B.t,0); gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]); A.t2=B.t; F.vf=A; gl.activeTexture(gl.TEXTURE0); }
+  /* card stands at the near edge of the smoke so scenery in front still covers it */
+  const dist=Math.hypot(eye[0],eye[2]), a=Math.atan2(eye[0],eye[2]), sh=Math.max(0,Math.min(1.08,dist-.35)), T0=T(Math.sin(a)*sh,1.45,Math.cos(a)*sh);
+  F.M=mul(mul(T0,RY(a)),new Float32Array([2.9,0,0,0,0,3.7,0,0,0,0,1,0,0,0,0,1]));
+  gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D,null); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_3D,F.t3); gl.activeTexture(gl.TEXTURE0);
+  for(const n of [7,8]){ gl.activeTexture(gl.TEXTURE0+n); gl.bindTexture(gl.TEXTURE_2D,null); }
+  gl.activeTexture(gl.TEXTURE0); gl.clearColor(0,0,0,0); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindVertexArray(figMesh.v);
+  const pass=(prog,u,fb,w,h)=>{ gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog);
+    gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniformMatrix4fv(u.uM,false,F.M); gl.uniform1f(u.uMirror,0); gl.uniform3fv(u.uEye,eye);
+    gl.uniform1f(u.uTime,rm?20:t%3600); gl.uniform1f(u.uTalk,F.talk); gl.uniform1f(u.uOpen,F.open); gl.uniform1f(u.uForm,F.form*F.form*(3-2*F.form)); gl.uniform1f(u.uFace,F.face);
+    gl.uniform1f(u.uPx,2*Math.tan(fov/2)/h); gl.uniform1f(u.uNod,.07+.025*Math.sin(t*.7)+.04*F.talk); gl.uniform1i(u.uN3,5); gl.uniform1fv(u.uHist,F.hist); gl.uniform1i(u.uFrontT,7); gl.uniform1i(u.uBackT,8); gl.uniform2f(u.uRes2,w,h);
+    gl.drawElements(gl.TRIANGLES,figMesh.n,gl.UNSIGNED_INT,0); };
+  pass(F.pv,F.uv,F.vf.f,vw,vh);
+  gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D,F.vf.t); gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D,F.vf.t2); gl.activeTexture(gl.TEXTURE0);
+  pass(F.p,F.u,F.fbo.f,s,hh);
+  gl.enable(gl.DEPTH_TEST); gl.useProgram(pr); }
+function figDraw(mirror){ const F=FIG; if(!F||!F.fbo) return; gl.useProgram(F.c); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D,F.fbo.t); gl.uniform1i(F.v.uT,6);
+  gl.uniformMatrix4fv(F.v.uVP,false,VP); gl.uniformMatrix4fv(F.v.uM,false,F.M); gl.uniform1f(F.v.uMirror,mirror?1:0); gl.uniform1f(F.v.uGain,mirror?.8:1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  gl.bindVertexArray(figMesh.v); gl.drawElements(gl.TRIANGLES,figMesh.n,gl.UNSIGNED_INT,0);
+  gl.depthMask(true); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE0); gl.useProgram(pr); }
+function setMat(m){ gl.uniform3fv(U.uBase,m.base||[1,1,1]); gl.uniform1f(U.uGran,m.gran||0); gl.uniform1f(U.uMetal,m.metal||0); gl.uniform1f(U.uRough,m.rough||.5);
+  gl.uniform1f(U.uCamoAmt,m.camo||0); gl.uniform1f(U.uCamoSc,m.camoSc||.25); gl.uniform1f(U.uEmis,m.emis||0); gl.uniform1i(U.uMode,m.mode||0); gl.uniform1i(U.uKind,m.kind||0); gl.uniform1f(U.uAlpha,m.alpha??1); gl.uniform1f(U.uNrmAmt,m.nrm||0); gl.uniform1f(U.uPol,m.kind===1?(m.pol||0):0);
+  if(m.tex) gl.bindTexture(gl.TEXTURE_2D,m.tex); }
+function draw(o,M){ setMat(o.mat); gl.uniformMatrix4fv(U.uM,false,M||o.M); gl.bindVertexArray(o.m.v); gl.drawElements(gl.TRIANGLES,o.m.n,gl.UNSIGNED_INT,0); }
+
+/* --- picking: a tap or click on an exhibit walks you to it --- */
+let VP=null, camF=[0,0,-1], camR=[1,0,0], camU=[0,1,0], fov=1.05;
+window.pick=function(px,py){
+  if(!started||typing()) return;
+  const nx=px/innerWidth*2-1, ny=1-py/innerHeight*2, a=innerWidth/innerHeight, t=Math.tan(fov/2);
+  const d=[0,1,2].map(i=>camF[i]+camR[i]*nx*t*a+camU[i]*ny*t); const l=Math.hypot(...d); d.forEach((v,i)=>d[i]=v/l);
+  const o=[pl.x,eyeY,pl.z]; let best=null,bt=1e9;
+  for(const e of EX){ const c=[e.fx??e.x,1.6,e.fz??e.z], oc=[o[0]-c[0],o[1]-c[1],o[2]-c[2]]; const b=oc[0]*d[0]+oc[1]*d[1]+oc[2]*d[2], cc=oc[0]**2+oc[1]**2+oc[2]**2-e.hit**2, h=b*b-cc;
+    if(h>0){ const tt=-b-Math.sqrt(h); if(tt>0&&tt<bt){bt=tt;best=e;} } }
+  if(best){ if(best===near) openPanel(best); else glideTo(best,false); }
+};
+
+/* --- movement and collision --- */
+function collide(){
+  const r=Math.hypot(pl.x,pl.z); if(r>14){ pl.x*=14/r; pl.z*=14/r; }
+  for(const [cx,cz,cr] of colliders){ const dx=pl.x-cx,dz=pl.z-cz,d=Math.hypot(dx,dz),m=cr+.35; if(d<m&&d>1e-4){ pl.x=cx+dx/d*m; pl.z=cz+dz/d*m; } }
+  for(const [x1,z1,x2,z2] of segs){ const vx=x2-x1,vz=z2-z1,t=Math.max(0,Math.min(1,((pl.x-x1)*vx+(pl.z-z1)*vz)/(vx*vx+vz*vz))); const qx=x1+vx*t,qz=z1+vz*t,dx=pl.x-qx,dz=pl.z-qz,d=Math.hypot(dx,dz);
+    if(d<.6&&d>1e-4){ pl.x=qx+dx/d*.6; pl.z=qz+dz/d*.6; } }
+}
+let eyeY=1.65, last=performance.now(), slow=0, scale=Math.min(devicePixelRatio||1,1.5), W=1,H=1, frameNo=0;
+function resize(){ W=Math.round(innerWidth*scale); H=Math.round(innerHeight*scale); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } gl.viewport(0,0,W,H); }
+addEventListener('resize',resize); resize();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+function frameLoop(now){
+  requestAnimationFrame(frameLoop);
+  if(document.hidden) return;
+  const dt=Math.min(.05,(now-last)/1000); last=now; frameNo++;
+  const paused=typing()||!started;
+  if(paused&&frameNo%3) return;                       /* calm frame rate behind panels */
+  /* input */
+  let fwd=0,str=0,turn=0;
+  if(!paused){
+    if(keys.has('w')||keys.has('arrowup')) fwd+=1; if(keys.has('s')||keys.has('arrowdown')) fwd-=1;
+    if(keys.has('a')) str-=1; if(keys.has('d')) str+=1; if(keys.has('arrowleft')) turn-=1; if(keys.has('arrowright')) turn+=1;
+    fwd-=stick.dy; str+=stick.dx;
+  }
+  if(fwd||str||turn) glide=null;
+  pl.yaw+=turn*dt*1.8;
+  const run=keys.has('shift')?1.7:1, sp=3.3*run, cy=Math.cos(pl.yaw), sy=Math.sin(pl.yaw);
+  const tx=(sy*fwd+cy*str)*sp, tz=(-cy*fwd+sy*str)*sp, k=1-Math.exp(-dt*10);
+  pl.vx+=(tx-pl.vx)*k; pl.vz+=(tz-pl.vz)*k;
+  if(glide){ glide.t+=dt/glide.dur; const u=ease(Math.min(1,glide.t));
+    pl.x=glide.x0+(glide.x1-glide.x0)*u; pl.z=glide.z0+(glide.z1-glide.z0)*u; pl.yaw=glide.y0+(glide.y1-glide.y0)*u; if(glide.p1!==undefined) pl.pitch=glide.p0+(glide.p1-glide.p0)*u; else pl.pitch+=(-.04-pl.pitch)*k;
+    pl.vx=pl.vz=0; if(glide.t>=1){ const g=glide; glide=null; if(g.e){ near=g.e; if(g.open) openPanel(g.e); } } }
+  else { pl.x+=pl.vx*dt; pl.z+=pl.vz*dt; collide(); }
+  const spd=Math.hypot(pl.vx,pl.vz); pl.bob+=spd*dt*2.2; eyeY=1.65+(rm?0:Math.sin(pl.bob*Math.PI)*.022*Math.min(1,spd/3));
+  /* what you are facing */
+  if(!glide){ near=null; let bd=1e9;
+    for(const e of EX){ const fx=e.fx??e.x, fz=e.fz??e.z, dx=fx-pl.x, dz=fz-pl.z, d=Math.hypot(dx,dz); const ang=Math.abs(((Math.atan2(dx,-dz)-pl.yaw)+Math.PI*3)%(Math.PI*2)-Math.PI);
+      if(d<e.reach+2.2&&ang<.75&&d<bd){ bd=d; near=e; } } }
+  if(started&&!typing()) tutTick(!!glide);
+  const atTheater=!!(near&&near.id==='theater'&&started&&!typing()); $('#fPrev').hidden=!atTheater; $('#fNext').hidden=!atTheater;
+  const act=$('#act'); if(near&&started&&!typing()){ if(act.hidden||act.textContent!==near.label){ act.textContent=near.label; act.hidden=false; } } else act.hidden=true;
+  /* camera */
+  const cp=Math.cos(pl.pitch), spp=Math.sin(pl.pitch);
+  camF=[sy*cp,spp,-cy*cp]; camR=[cy,0,sy]; camU=[camR[1]*camF[2]-camR[2]*camF[1],camR[2]*camF[0]-camR[0]*camF[2],camR[0]*camF[1]-camR[1]*camF[0]];
+  const eye=[pl.x,eyeY,pl.z]; fov=innerWidth<innerHeight?1.25:1.05;
+  VP=mul(persp(fov,innerWidth/innerHeight,.05,200),lookDir(eye,camF));
+  const t=now/1000;
+  gl.uniformMatrix4fv(U.uVP,false,VP); gl.uniform3fv(U.uEye,eye); gl.uniform1f(U.uTime,t);
+  for(const o of objs) if(o.spin){ o.M=mul(mul(o.spin.F,T(o.spin.lx,o.spin.y+(rm?0:Math.sin(t*.8+o.spin.phase)*.03),0)),RY(rm?0:Math.sin(t*.32+o.spin.phase)*.55)); }
+  /* render: sky, mirrored hall for the polished floor, floor, contact shadows, hall, waypoint markers */
+  ensureFbos(); if(FIG) figUpdate(t,dt,eye);
+  const SF=fboHdr?(ms?ms.f:fboHdr.f):null; if(fboHdr){ gl.bindFramebuffer(gl.FRAMEBUFFER,SF); gl.viewport(0,0,W,H); }
+  gl.uniform1f(U.uPost,fboHdr?1:0); gl.uniform2f(U.uRes,W,H); gl.uniform1i(U.uVolN,volOn?volN:0);
+  const bindRT=on=>{ gl.activeTexture(gl.TEXTURE23); gl.bindTexture(gl.TEXTURE_2D,on?fboMir.t:null); gl.activeTexture(gl.TEXTURE25); gl.bindTexture(gl.TEXTURE_2D,on?fboND.t:null); gl.activeTexture(gl.TEXTURE0); gl.uniform1f(U.uAOOn,on?1:0); };
+  if(fboMir){ gl.activeTexture(gl.TEXTURE23); gl.bindTexture(gl.TEXTURE_2D,fboMir.t);
+    gl.activeTexture(gl.TEXTURE24); gl.bindTexture(gl.TEXTURE_2D,fboAO.t);
+    gl.activeTexture(gl.TEXTURE25); gl.bindTexture(gl.TEXTURE_2D,fboND.t); gl.activeTexture(gl.TEXTURE0); }
+  gl.uniform1f(U.uAOOn,fboAO?1:0);
+  gl.clearColor(.004,.005,.006,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
+  if(fboMir) bindRT(false);
+  if(fboMir){ gl.bindFramebuffer(gl.FRAMEBUFFER,fboMir.f); gl.viewport(0,0,fboMir.w,fboMir.h);
+    gl.clearColor(.004,.005,.006,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    prepass(true); gl.uniform1f(U.uMirror,1); for(const o of objs) if(o.reflect&&!o.mat.sky&&!o.mat.kind) draw(o);
+    figDraw(true);
+    gl.uniform1f(U.uMirror,0); gl.bindFramebuffer(gl.FRAMEBUFFER,SF); gl.viewport(0,0,W,H); }
+  if(fboND){ /* normal+depth pack → GTAO (1/4 res, 12-sample spiral) */
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboND.f); gl.viewport(0,0,fboND.w,fboND.h);
+    gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(U.uPack,1);
+    for(const o of objs) if(!o.mat.sky&&(o.mat.kind||0)<2) draw(o);
+    gl.uniform1f(U.uPack,0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboAO.f); gl.viewport(0,0,fboAO.w,fboAO.h);
+    gl.useProgram(aoPr); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,fboND.t);
+    gl.uniform2f(gl.getUniformLocation(aoPr,'uRes'),fboND.w,fboND.h); gl.uniform1f(gl.getUniformLocation(aoPr,'uRad'),9.);
+    gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,SF); gl.viewport(0,0,W,H); gl.useProgram(pr); bindRT(true); }
+  prepass(false);
+  gl.depthMask(false); gl.uniform1f(U.uMirror,0); for(const o of objs) if(o.mat.sky) draw(o,T(eye[0],0,eye[2])); gl.depthMask(true);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  for(const o of objs) if(o.mat.kind===1) draw(o);
+  gl.depthMask(false); for(const o of objs) if(o.mat.kind===2) draw(o); gl.depthMask(true);
+  gl.disable(gl.BLEND);
+  for(const o of objs) if(!o.mat.kind&&!o.mat.sky) draw(o);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  for(const o of objs) if(o.mat.kind===5) draw(o);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  for(const o of objs){ if(o.mat.kind!==6&&o.mat.kind!==7) continue;
+    if(o.sweep){ const c=rm?.5:((t%7.5)/7.5), u=Math.min(1,c/.45); o.mat.alpha=u<1?Math.sin(u*Math.PI)*.38:0; o.M=at(o.sweep.F,(u-.5)*(o.sweep.w-.5),o.sweep.y,.24); if(!o.mat.alpha) continue; }
+    if(o.breathe) o.mat.alpha=o.breathe*(rm?1:.85+.15*Math.sin(t*.9));
+    if(o.bill){ const p=[o.M[12],o.M[13],o.M[14]]; o.M=mul(T(p[0],p[1],p[2]),RY(Math.atan2(pl.x-p[0],pl.z-p[2]))); }
+    draw(o); }
+  if(!rm) for(const m of motes){ const k=(t*m.sp+m.ph)%1, [x,y,z]=wp(m.F,m.x+Math.sin(t*.7+m.ph*9)*.08,.4+k*3.4,m.z);
+    const M=mul(mul(T(x,y,z),RY(Math.atan2(pl.x-x,pl.z-z))),new Float32Array([m.sz,0,0,0,0,m.sz,0,0,0,0,1,0,0,0,0,1]));
+    setMat({kind:6,base:[1,.83,.5],alpha:Math.sin(k*Math.PI)*.9}); gl.uniformMatrix4fv(U.uM,false,M); gl.bindVertexArray(moteMesh.v); gl.drawElements(gl.TRIANGLES,moteMesh.n,gl.UNSIGNED_INT,0); }
+  for(const mk of markers){ const e=mk.e, fx=e.fx??e.x, fz=e.fz??e.z, yy=(e.id==='memorial'?4.1:3.75)+(rm?0:Math.sin(t*1.6+e.th)*.08);
+    const dn=e.id==='donate', M=mul(mul(T(fx,yy,fz),RY(Math.atan2(pl.x-fx,pl.z-fz))),dn?new Float32Array([1.35,0,0,0,0,1.35,0,0,0,0,1,0,0,0,0,1]):T(0,0,0));
+    setMat({kind:4,base:dn?[1,.8,.42]:(e.done?[.35,.75,.48]:[1,.78,.42]),alpha:dn?1:(e.done?.45:.95)}); gl.uniformMatrix4fv(U.uM,false,M); gl.bindVertexArray(markerMesh.v); gl.drawElements(gl.TRIANGLES,markerMesh.n,gl.UNSIGNED_INT,0); }
+  figDraw(false);
+  if(ms){ gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,fboHdr.f); gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER,[gl.COLOR_ATTACHMENT0,gl.DEPTH_ATTACHMENT]); }
+  if(fboHdr){ /* bloom: threshold → half…quarter-res, H blur, V blur; then HDR tonemap + dither to screen */
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboA.f); gl.viewport(0,0,fboA.w,fboA.h);
+    gl.useProgram(thrPr); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,fboHdr.t); gl.uniform1i(gl.getUniformLocation(thrPr,'uHdr'),0);
+    gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.useProgram(blurPr); const uDir=gl.getUniformLocation(blurPr,'uDir'), uTl=gl.getUniformLocation(blurPr,'uT');
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboB.f); gl.bindTexture(gl.TEXTURE_2D,fboA.t); gl.uniform1i(uTl,0); gl.uniform2f(uDir,2./fboA.w,0.); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fboA.f); gl.bindTexture(gl.TEXTURE_2D,fboB.t); gl.uniform2f(uDir,0.,2./fboA.h); gl.drawArrays(gl.TRIANGLES,0,3);
+    for(const k of [4.5,9]){ gl.bindFramebuffer(gl.FRAMEBUFFER,fboB.f); gl.bindTexture(gl.TEXTURE_2D,fboA.t); gl.uniform2f(uDir,k/fboA.w,0.); gl.drawArrays(gl.TRIANGLES,0,3); gl.bindFramebuffer(gl.FRAMEBUFFER,fboA.f); gl.bindTexture(gl.TEXTURE_2D,fboB.t); gl.uniform2f(uDir,0.,k/fboA.h); gl.drawArrays(gl.TRIANGLES,0,3); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,W,H);
+    gl.useProgram(postPr); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,fboHdr.t); gl.uniform1i(gl.getUniformLocation(postPr,'uHdr'),0);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,fboA.t); gl.uniform1i(gl.getUniformLocation(postPr,'uBloom'),4);
+    { const hm=wgpu?HDR_MAX:1; gl.uniform1f(gl.getUniformLocation(postPr,'uHead'),hm); gl.uniform1f(gl.getUniformLocation(postPr,'uOut'),hm); } gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindTexture(gl.TEXTURE_2D,null); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,null); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.useProgram(pr); }
+  if(wgpu){ try{ wgpu.present(); }catch(e){ wgpu.off(e); } }
+  gl.depthMask(true); gl.disable(gl.BLEND);
+  drawMap();
+  /* keep it smooth on phones: lower the render scale if frames run long */
+  if(!paused){ slow=slow*.95+((now-(frameLoop.p||now))>21?1:0)*.05; frameLoop.p=now; if(slow>.55&&FIG&&FIG.q>.67&&scale<=1.25){ FIG.q=Math.max(.67,FIG.q-.17); slow=0; } else if(slow>.55&&scale>1){ scale=Math.max(1,scale-.25); slow=0; resize(); } if(slow>.9) volOn=false; }
+}
+
+/* --- mini-map --- */
+const map=$('#map'), mx=map.getContext('2d');
+function drawMap(){ const w=map.width, c=w/2, s=c/16; mx.clearRect(0,0,w,w);
+  const g=mx.createRadialGradient(c+c*.28,c-c*.3,4,c,c,c); g.addColorStop(0,'#111722'); g.addColorStop(1,'#05070a');
+  mx.fillStyle=g; mx.beginPath(); mx.arc(c,c,c,0,Math.PI*2); mx.fill();
+  mx.fillStyle='#dfe6f2'; for(let i=0;i<16;i++){ const a=i*2.4, r=(i*37%13)+4; const sx=c+Math.cos(a)*r*4.4, sy=c+Math.sin(a*1.7)*r*4.2;
+    if(Math.hypot(sx-c,sy-c)<c-4){ mx.globalAlpha=.2+.35*(.5+.5*Math.sin(performance.now()*.001+i)); mx.fillRect(sx,sy,1.6,1.6); } } mx.globalAlpha=1;
+  mx.shadowColor='#bcd0ff'; mx.shadowBlur=12; mx.fillStyle='#e8eeff'; mx.beginPath(); mx.arc(c+c*.5,c-c*.52,4.5,0,Math.PI*2); mx.fill(); mx.shadowBlur=0;
+  mx.strokeStyle='#cdae72'; mx.lineWidth=2.4; mx.shadowColor='#cdae72aa'; mx.shadowBlur=9;
+  mx.beginPath(); mx.arc(c,c,14*s,0,Math.PI*2); mx.stroke();
+  mx.lineWidth=1.4; for(let i=0;i<12;i++){ const a=i*Math.PI/6; mx.globalAlpha=i%3?0.35:.8;
+    mx.beginPath(); mx.moveTo(c+Math.cos(a)*(14*s+3),c+Math.sin(a)*(14*s+3)); mx.lineTo(c+Math.cos(a)*(14*s+(i%3?5:8)),c+Math.sin(a)*(14*s+(i%3?5:8))); mx.stroke(); }
+  mx.globalAlpha=1; mx.shadowBlur=0;
+  mx.font='600 15px Marcellus,serif'; mx.fillStyle='#cdae72'; mx.textAlign='center'; mx.fillText('N',c,c-14*s-10);
+  for(const e of EX){ const fx=e.fx??e.x, fz=e.fz??e.z; const on=e===near;
+    mx.shadowColor=e.done?'#74b087':'#cdae72'; mx.shadowBlur=on?14:7;
+    mx.fillStyle=e.done?'#74b087':'#cdae72'; mx.beginPath(); mx.arc(c+fx*s,c+fz*s,on?9:6,0,Math.PI*2); mx.fill(); mx.shadowBlur=0; }
+  mx.save(); mx.translate(c+pl.x*s,c+pl.z*s); mx.rotate(pl.yaw);
+  mx.shadowColor='#ffffff'; mx.shadowBlur=10; mx.fillStyle='#e3e6e1';
+  mx.beginPath(); mx.moveTo(0,-11); mx.lineTo(7,8); mx.lineTo(0,4); mx.lineTo(-7,8); mx.closePath(); mx.fill(); mx.restore(); }
+map.addEventListener('click',ev=>{ const r=map.getBoundingClientRect(), s=(r.width/2)/16, x=(ev.clientX-r.left-r.width/2)/s, z=(ev.clientY-r.top-r.height/2)/s;
+  let b=null,bd=1e9; for(const e of EX){ const d=Math.hypot((e.fx??e.x)-x,(e.fz??e.z)-z); if(d<bd){bd=d;b=e;} } if(b&&started){ closePanel(); closeMenu(); glideTo(b,false); } });
+window.__game={pl,EX,objs,get near(){return near;},get VP(){return VP;},lights,stop(){glide=null;}};
+}
+}
+</script>
+</body></html>
